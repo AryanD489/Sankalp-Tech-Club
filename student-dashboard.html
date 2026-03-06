@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Sankalp Software Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="college-info">
+                    <img src="ACS logo png.png" alt="College Logo" class="college-logo-image">
+                    <!-- <h1>Dr. D. Y. Patil Arts, Commerce & Science College</h1>
+                    <p class="location">Pimpri, Pune</p> -->
+                </div>
+                <div class="club-logo">
+                    <img src="removed_bg.png" alt="Sankalp Software Club" class="header-logo">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav-links"
+                aria-label="Toggle navigation">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="student-dashboard.html" class="active">My Dashboard</a></li>
+                <li><a href="projects.html">Browse Projects</a></li>
+                <!-- OLD APPROACH: onclick doesn't work with modules because functions are scoped -->
+                <!-- <li><a href="#" onclick="logoutUser(); return false;">Logout</a></li> -->
+                <!-- NEW APPROACH: Use addEventListener in the module script below -->
+                <!-- <li><a href="#" id="logoutBtn">Logout</a></li> -->
+                <li><a href="#" onclick="logoutUser(); return false;">Logout</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <button id="themeToggle" class="btn btn-secondary btn-small theme-toggle" aria-pressed="false"
+                    aria-label="Toggle theme" title="Toggle theme" data-tooltip="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="user-info" id="userInfo"></div>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <h1 class="dashboard-title">Welcome, <span id="userName"></span>!</h1>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 class="stat-number" id="totalSubmitted">0</h3>
+                    <p class="stat-label">Projects Submitted</p>
+                </div>
+                <div class="stat-card stat-approved">
+                    <h3 class="stat-number" id="totalApproved">0</h3>
+                    <p class="stat-label">Approved</p>
+                </div>
+                <div class="stat-card stat-pending">
+                    <h3 class="stat-number" id="totalPending">0</h3>
+                    <p class="stat-label">Pending Review</p>
+                </div>
+            </div>
+
+            <!-- Submit New Project Button -->
+            <div class="action-section">
+                <!-- <button onclick="showSubmitForm()" class="btn btn-primary btn-large"> -->
+                <button id="submitBtn" class="btn btn-primary btn-large">
+                    + Submit New Project
+                </button>
+            </div>
+
+            <!-- My Projects List -->
+            <div class="my-projects-section">
+                <h2>My Projects</h2>
+                <div id="myProjectsList" class="projects-grid"></div>
+                <div id="noProjects" class="no-projects" style="display: none;">
+                    <p>You haven't submitted any projects yet.</p>
+                    <!-- OLD: onclick approach -->
+                    <!-- <button onclick="showSubmitForm()" class="btn btn-primary">Submit Your First Project</button> -->
+                    <!-- NEW: addEventListener approach (see script below) -->
+                    <button id="submitFirstProjectBtn" class="btn btn-primary">Submit Your
+                        First Project</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submit Form Modal -->
+    <div id="submitModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeSubmitModal()">&times;</button>
+
+            <div class="modal-header">
+                <h2>Submit New Project</h2>
+            </div>
+
+            <div class="modal-body">
+                <form id="projectForm" class="project-form">
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title *</label>
+                        <input type="text" id="projectTitle" required class="form-input"
+                            placeholder="Enter project title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDescription">Project Description *</label>
+                        <textarea id="projectDescription" required rows="6" class="form-input"
+                            placeholder="Describe your project..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="githubLink">GitHub Repository Link (Optional)</label>
+                        <input type="url" id="githubLink" class="form-input"
+                            placeholder="https://github.com/username/repository">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="academicYear">Academic Year *</label>
+                        <select id="academicYear" required class="form-input">
+                            <option value="">Select Academic Year</option>
+                            <option value="2024-2025" selected>2024-2025</option>
+                            <option value="2025-2026">2025-2026</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentYear">Student Year *</label>
+                        <select id="studentYear" required class="form-input">
+                            <option value="">Select Year</option>
+                            <option value="FY">First Year (FY)</option>
+                            <option value="SY">Second Year (SY)</option>
+                            <option value="TY">Third Year (TY)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentProfilePhoto">Student Profile Photo (Optional)</label>
+                        <input type="file" id="studentProfilePhoto" accept="image/*" class="form-input">
+                        <div id="studentProfilePreviewContainer"
+                            style="margin-top: 10px; display: none; position: relative; width: 100px; height: 100px;">
+                            <img id="studentProfilePreview" src="" alt="Profile Preview"
+                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--maroon);">
+                            <button type="button" id="removeStudentProfileBtn"
+                                style="position: absolute; top: 0; right: 0; background: red; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer;">&times;</button>
+                        </div>
+                    </div>
+
+                    <!-- Project Partners Section -->
+                    <div class="form-group partners-section">
+                        <label>Project Partners (Optional - up to 3)</label>
+                        <div id="partnersContainer">
+                            <div class="partner-row" style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" class="partner-name form-input" placeholder="Partner 1 Name">
+                                <input type="text" class="partner-erp form-input" placeholder="Partner 1 ERP ID">
+                            </div>
+                        </div>
+                        <button type="button" id="addPartnerBtn" class="btn btn-secondary btn-small"
+                            style="margin-top: 5px;">+ Add Another Partner</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tech Stack Used *</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="HTML/CSS">
+                                <span>HTML/CSS</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="JavaScript">
+                                <span>JavaScript</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="React">
+                                <span>React</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="Node.js">
+                                <span>Node.js</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="Python">
+                                <span>Python</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="Java">
+                                <span>Java</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="MongoDB">
+                                <span>MongoDB</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="MySQL">
+                                <span>MySQL</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="otherTech">Other Technologies (Optional)</label>
+                        <input type="text" id="otherTech" class="form-input" placeholder="e.g., Firebase, TensorFlow">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectPhoto">Project Photo (Optional)</label>
+                        <input type="file" id="projectPhoto" accept="image/*" class="form-input">
+                        <small class="form-hint">Upload a photo or screenshot of your project</small>
+
+                        <div id="photoPreviewContainer" style="margin-top:0.6rem;display:none;">
+                            <img id="photoPreview" src="" alt="Preview"
+                                style="max-width:160px;max-height:120px;border-radius:6px;display:block;border:1px solid #ddd;"
+                                onerror="this.src='texture1.jpg'">
+                            <div style="margin-top:0.4rem;display:flex;gap:0.5rem;align-items:center;">
+                                <label style="font-size:0.9rem;">Image fit:</label>
+                                <select id="photoFit" class="form-input" style="width:140px;">
+                                    <option value="cover">Cover (Crop)</option>
+                                    <option value="contain">Contain (No crop)</option>
+                                </select>
+                                <button type="button" id="removePhotoBtn"
+                                    class="btn btn-secondary btn-small">Remove</button>
+                            </div>
+                            <div id="photoError" style="color:#b91c1c;margin-top:0.4rem;display:none;font-size:0.9rem;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">Submit Project</button>
+                        <button type="button" id="saveDraftBtn" class="btn btn-secondary btn-large">Save as
+                            Draft</button>
+                        <button type="button" id="deleteProjectBtn" class="btn btn-danger btn-large"
+                            style="display:none;">Delete Project</button>
+                        <button type="button" onclick="closeSubmitModal()"
+                            class="btn btn-secondary btn-large cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about fgrid">
+                    <h3>Sankalp Software Club</h3>
+                    <p>Building Tomorrow's Developers Today</p>
+                </div>
+                <div class="quick-links fgrid">
+                    <Ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Browse Projects</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </Ul>
+                </div>
+                <div class="social-media-links fgrid">
+                    <ul>
+                        <li><a href="#" class="social-link" aria-label="Facebook">Facebook</a></li>
+                        <li><a href="#" class="social-link" aria-label="Twitter">Twitter</a></li>
+                        <li><a href="#" class="social-link" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="dpu-stamp">&copy; 2025 Sankalp Software Club - Dr. D. Y. Patil College, Pimpri</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="storage.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module">
+        /* ========================================================================
+           MODULE SCOPING EXPLANATION:
+           
+           When you use <script type="module">, JavaScript creates a MODULE SCOPE.
+           This means:
+           - All variables and functions are PRIVATE to the module
+           - They do NOT automatically become global (window.functionName)
+           - HTML attributes like onclick="myFunc()" look in the GLOBAL scope
+           - Result: ReferenceError: myFunc is not defined
+           
+           SOLUTION 1: Expose to window (for onclick to work)
+           SOLUTION 2: Use addEventListener (modern, no globals needed)
+        ======================================================================== */
+
+
+
+        /* ========================================================================
+           IMPORTANT: DEFINE FUNCTIONS FIRST
+           We define functions at the top so they are available for listeners
+        ======================================================================== */
+
+        function showSubmitForm() {
+            console.log('Opening Submit Form Modal...');
+            // Reset edit mode
+            window.editProjectId = null;
+            const form = document.getElementById('projectForm');
+            if (form) form.reset();
+
+            const photoInput = document.getElementById('projectPhoto');
+            if (photoInput) photoInput.value = '';
+
+            const previewContainer = document.getElementById('photoPreviewContainer');
+            if (previewContainer) previewContainer.style.display = 'none';
+
+            const modal = document.getElementById('submitModal');
+            console.log('Modal element in showSubmitForm:', modal);
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            } else {
+                console.error('Modal element "submitModal" not found!');
+            }
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submitModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            const form = document.getElementById('projectForm');
+            if (form) form.reset();
+
+            window.editProjectId = null;
+        }
+
+        /* ========================================================================
+           GLOBAL EXPOSURE
+           Attach to window immediately so they are always available
+           NOTE: These are needed for onclick handlers in HTML and dynamically created buttons
+        ======================================================================== */
+        window.showSubmitForm = showSubmitForm;
+        console.log("DEBUG: showSubmitForm function defined and exposed to window.");
+        window.closeSubmitModal = closeSubmitModal;
+        window.logoutUser = logoutUser;
+
+        // Expose functions that will be defined later (for dynamic onclick handlers)
+        // These will be assigned after the functions
+
+        /* ========================================================================
+           MODERN NAVIGATION HANDLING
+           Instead of inline onclick, we use IDs and addEventListener.
+        ======================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOMContentLoaded fired');
+            console.log('window.showSubmitForm exists?', typeof window.showSubmitForm);
+            console.log('Attempting to attach event listeners...');
+
+            // Event listeners removed as we reverted to onclick handlers for buttons
+
+            // Attach event listener for the "Submit New Project" button
+            const submitBtn = document.getElementById('submitBtn');
+            console.log('submitBtn element:', submitBtn);
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function (e) {
+                    e.preventDefault(); // Prevent default form submission if any
+                    showSubmitForm();
+                });
+            }
+
+            // Attach event listener for the "Submit Your First Project" button
+            const submitFirstProjectBtn = document.getElementById('submitFirstProjectBtn');
+            console.log('submitFirstProjectBtn element:', submitFirstProjectBtn);
+            if (submitFirstProjectBtn) {
+                submitFirstProjectBtn.addEventListener('click', function (e) {
+                    e.preventDefault(); // Prevent default form submission if any
+                    showSubmitForm();
+                });
+            }
+        });
+
+
+
+        /* ========================================================================
+           PAGE PROTECTION & SESSION LOGIC
+           If these hit a 'return', the functions above are already set up!
+        ======================================================================== */
+
+        // Import authentication and storage functions
+        import { protectPage, getCurrentSession, logoutUser } from './auth.js';
+        import { getAllProjects, saveProject, getProjectById, updateProject, deleteProject, publishProject } from './storage.js';
+
+        // TEMPORARILY DISABLED FOR TESTING - Protect page
+        // if (typeof window.protectPage === 'function') {
+        //     if (!window.protectPage('student')) {
+        //         console.warn('Access denied for student');
+        //         // return; // Commented out to prevent blocking script execution
+        //     }
+        // }
+        console.log('Page protection disabled for testing');
+
+        // Load user info
+        const session = typeof window.getCurrentSession === 'function' ? window.getCurrentSession() : null;
+        if (!session) {
+            console.warn('No active session found - dashboard features may be limited');
+            // return; // Commented out to prevent blocking button setup
+        }
+
+        if (session) {
+            const userName = session.name || 'Student';
+            const userNameEl = document.getElementById('userName');
+            if (userNameEl) userNameEl.textContent = userName;
+
+
+            const userInfoEl = document.getElementById('userInfo');
+            if (userInfoEl) {
+                userInfoEl.innerHTML = `<span>${userName} ${session.erpId ? `(${session.erpId})` : ''}</span>`;
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            // Check if session exists to avoid TypeError
+            if (!session) {
+                console.warn('No active session - cannot load dashboard projects');
+                document.getElementById('totalSubmitted').textContent = '0';
+                document.getElementById('totalApproved').textContent = '0';
+                document.getElementById('totalPending').textContent = '0';
+                displayMyProjects([]);
+                return;
+            }
+
+            console.log('🔍 Loading dashboard for student:', session.name, 'ERP ID:', session.erpId);
+
+            const allProjects = await window.getAllProjects();
+            console.log('📊 Total projects in database:', allProjects.length);
+
+            // Log all project erpIds for debugging
+            console.log('All project ERPs:', allProjects.map(p => ({ title: p.title, erpId: p.erpId })));
+
+            const myProjects = allProjects.filter(p => p.erpId === session.erpId);
+            console.log('✅ My projects (filtered):', myProjects.length, myProjects.map(p => p.title));
+
+            // Update stats
+            // document.getElementById('totalSubmitted').textContent = myProjects.length;
+            // FIX: Exclude drafts from submitted count
+            document.getElementById('totalSubmitted').textContent = myProjects.filter(p => p.status !== 'draft').length;
+            document.getElementById('totalApproved').textContent = myProjects.filter(p => p.status === 'approved').length;
+            document.getElementById('totalPending').textContent = myProjects.filter(p => p.status === 'pending').length;
+
+            // Display projects
+            displayMyProjects(myProjects);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function displayMyProjects(projects) {
+            const container = document.getElementById('myProjectsList');
+            const noProjects = document.getElementById('noProjects');
+
+            container.innerHTML = '';
+
+            if (projects.length === 0) {
+                noProjects.style.display = 'block';
+                return;
+            }
+
+            noProjects.style.display = 'none';
+
+            projects.forEach(project => {
+                const statusClass = project.status === 'approved' ? 'status-approved' : (project.status === 'draft' ? 'status-draft' : 'status-pending');
+                const statusText = project.status === 'approved' ? '✓ Approved' : (project.status === 'draft' ? 'Draft' : '⏳ Pending Review');
+
+                const techDisplay = Array.isArray(project.techStack)
+                    ? project.techStack.slice(0, 3).join(', ') + (project.techStack.length > 3 ? '...' : '')
+                    : (project.techStack || '');
+
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                // Safely handle description substring and escaping
+                let shortDesc = 'No description available.';
+                if (project.description) {
+                    let desc = String(project.description);
+                    shortDesc = escapeHtml(desc.length > 100 ? desc.substring(0, 100) + '...' : desc);
+                }
+
+                let footerButtons = '';
+                if (project.status === 'draft') {
+                    footerButtons = `
+                    <div class="button-group" style="display: flex; gap: 10px;">
+                        <button onclick="publishProjectUI('${project.id}')" class="btn btn-success btn-small">Publish</button>
+                        <button onclick="editProject('${project.id}')" class="btn btn-primary btn-small">Edit</button>
+                        <button onclick="deleteProjectCard('${project.id}')" class="btn btn-danger btn-small">Delete</button>
+                    </div>
+                    `;
+                } else {
+                    footerButtons = `
+                        <!-- <button onclick="showSubmitForm()" class="btn btn-primary btn-small">View</button> -->
+                        <div class="button-group" style="display: flex; gap: 10px;">
+                        <button onclick="editProject('${project.id}')" class="btn btn-primary btn-small">View</button>
+                        <button onclick="deleteProjectCard('${project.id}')" class="btn btn-danger btn-small">Delete</button>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="project-image">
+                        ${project.photo ? `<a href="${escapeHtml(project.photo)}" target="_blank"><img src="${escapeHtml(project.photo)}" alt="${escapeHtml(project.title || 'Project Image')}" class="${project.photoFit === 'contain' ? 'fit-contain' : ''}"></a>` : `<div class="placeholder-image">No Image</div>`}
+                    </div>
+                    <div class="project-header">
+                        <h3 class="project-title">${escapeHtml(project.title || 'Untitled Project')}</h3>
+                        <span class="status-badge ${statusClass}">${statusText || 'Unknown Status'}</span>
+                    </div>
+
+                    <!-- STUDENT PROFILE SECTION - NEW -->
+                    <div class="project-meta student-profile-meta" style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 6px; background: rgba(0,0,0,0.02); border-radius: 8px;">
+                        <div class="student-avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--border-gray); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--maroon); flex-shrink: 0;">
+                            ${project.studentPhoto ? `<img src="${escapeHtml(project.studentPhoto)}" style="width:100%; height:100%; object-fit:cover;">` : `<span class="material-symbols-outlined" style="font-size: 20px; color: var(--maroon);">person</span>`}
+                        </div>
+                        <div class="student-info">
+                            <div style="font-weight: 600; color: var(--maroon); font-size: 1.4rem; line-height: 1.2;">${escapeHtml(project.studentName)}</div>
+                            <div class="student-year">
+                                ${escapeHtml(project.year)} | AY: ${escapeHtml(project.academicYear || (session ? session.academicYear : '2024-2025'))}
+                            </div>
+                            ${Array.isArray(project.partners) && project.partners.length > 0 ? `
+                                <div class="partners-mini" style="font-size: 0.8rem; color: #666; margin-top: 4px;">
+                                    <strong>Partners:</strong> ${project.partners.map(p => escapeHtml(p.name)).join(', ')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- OLD META - COMMENTED OUT
+                    <div class="project-description-short">
+                        ${shortDesc}
+                    </div>
+                    <div class="project-tech-short">
+                        <strong>Tech:</strong> ${escapeHtml(techDisplay || 'Not specified')}
+                    </div>
+                    -->
+
+                    <div class="project-tech-short" style="margin-bottom: 10px;">
+                        <strong>Tech:</strong> ${escapeHtml(techDisplay || 'Not specified')}
+                    </div>
+                    
+                    <div class="project-footer">
+                        <span class="project-date">${project.submittedAt ? new Date(project.submittedAt).toLocaleDateString() : 'Unknown Date'}</span>
+                        ${footerButtons}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+
+
+        // Reset handler
+        document.getElementById('projectForm').addEventListener('reset', function () {
+            document.querySelectorAll('input[name="techStack"]').forEach(cb => cb.checked = false);
+            const previewContainer = document.getElementById('photoPreviewContainer');
+            if (previewContainer) previewContainer.style.display = 'none';
+            window.editProjectId = null;
+            const saveDraftBtn = document.getElementById('saveDraftBtn');
+            if (saveDraftBtn) saveDraftBtn.disabled = false;
+            const deleteBtn = document.getElementById('deleteProjectBtn');
+            if (deleteBtn) deleteBtn.style.display = 'none';
+        });
+
+
+
+        // Preview handling for student modal form
+        (function () {
+            const photoInput = document.getElementById('projectPhoto');
+            const previewContainer = document.getElementById('photoPreviewContainer');
+            const previewImg = document.getElementById('photoPreview');
+            const removeBtn = document.getElementById('removePhotoBtn');
+            const photoFitSelect = document.getElementById('photoFit');
+            const photoError = document.getElementById('photoError');
+
+            function resetPreview() {
+                previewImg.src = '';
+                previewContainer.style.display = 'none';
+                photoError.style.display = 'none';
+                if (photoInput) photoInput.value = '';
+                photoFitSelect.value = 'cover';
+            }
+
+            if (photoInput) {
+                photoInput.addEventListener('change', function () {
+                    const file = photoInput.files[0];
+                    if (!file) { resetPreview(); return; }
+
+                    if (!file.type.startsWith('image/')) {
+                        photoError.textContent = 'Please select a valid image file.';
+                        photoError.style.display = 'block';
+                        previewContainer.style.display = 'none';
+                        return;
+                    }
+                    if (file.size > 5 * 1024 * 1024) {
+                        photoError.textContent = 'Image is too large (max 5MB).';
+                        photoError.style.display = 'block';
+                        previewContainer.style.display = 'none';
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = function (evt) {
+                        previewImg.src = evt.target.result;
+                        previewContainer.style.display = 'block';
+                        photoError.style.display = 'none';
+                        if (photoFitSelect.value === 'contain') previewImg.classList.add('fit-contain'); else previewImg.classList.remove('fit-contain');
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                photoFitSelect.addEventListener('change', function () {
+                    if (previewImg.src) {
+                        if (photoFitSelect.value === 'contain') previewImg.classList.add('fit-contain'); else previewImg.classList.remove('fit-contain');
+                    }
+                });
+
+                removeBtn.addEventListener('click', function () {
+                    resetPreview();
+                });
+            }
+
+            // Student profile photo preview
+            const studentPhotoInput = document.getElementById('studentProfilePhoto');
+            const studentPreviewContainer = document.getElementById('studentProfilePreviewContainer');
+            const studentPreviewImg = document.getElementById('studentProfilePreview');
+            const removeStudentInfoBtn = document.getElementById('removeStudentProfileBtn');
+
+            if (studentPhotoInput) {
+                studentPhotoInput.addEventListener('change', function () {
+                    const file = this.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            studentPreviewImg.src = e.target.result;
+                            studentPreviewContainer.style.display = 'block';
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                if (removeStudentInfoBtn) {
+                    removeStudentInfoBtn.addEventListener('click', function () {
+                        studentPhotoInput.value = '';
+                        studentPreviewImg.src = '';
+                        studentPreviewContainer.style.display = 'none';
+                    });
+                }
+            }
+
+            // Expose function to show existing image when editing
+            window.setEditPreview = function (photoDataUrl, fit) {
+                if (!previewContainer) return;
+                if (!photoDataUrl) { resetPreview(); return; }
+                previewImg.src = photoDataUrl;
+                previewContainer.style.display = 'block';
+                if (fit === 'contain') previewImg.classList.add('fit-contain'); else previewImg.classList.remove('fit-contain');
+            };
+        })();
+
+        // Handle form submission (Create or Edit)
+        document.getElementById('projectForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+
+
+            // let currentSession = typeof window.getCurrentSession === 'function' ? window.getCurrentSession() : null; // Re-fetch session for form submission
+
+            // Check for active session before proceeding
+            if (!session || !session.erpId) {
+                alert('Please log in to submit a project.');
+
+                return;
+            }
+
+            const title = document.getElementById('projectTitle').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const githubLink = document.getElementById('githubLink').value.trim();
+            const academicYear = document.getElementById('academicYear').value;
+            const otherTech = document.getElementById('otherTech').value.trim();
+
+            // Collect partners
+            const partners = [];
+            const partnerRows = document.querySelectorAll('.partner-row');
+            partnerRows.forEach(row => {
+                const name = row.querySelector('.partner-name').value.trim();
+                const erp = row.querySelector('.partner-erp').value.trim();
+                if (name || erp) {
+                    partners.push({ name, erpId: erp });
+                }
+            });
+
+
+            const techStackCheckboxes = document.querySelectorAll('input[name="techStack"]:checked');
+            const techStack = Array.from(techStackCheckboxes).map(cb => cb.value);
+
+            if (otherTech) {
+                techStack.push(otherTech);
+            }
+
+            if (techStack.length === 0) {
+                alert('Please select at least one technology.');
+                return;
+            }
+
+            // Prepare project data (no id for new)
+            const data = {
+                title: title,
+                studentName: session.name || 'Unknown Student',
+                erpId: session.erpId || 'UNKNOWN',
+                department: session.department || 'Not Specified',
+                degree: session.degree || 'Not Specified',
+                year: session.year || 'Not Specified',
+                academicYear: academicYear,
+                description: description,
+                githubLink: githubLink,
+                techStack: techStack,
+                partners: partners, // FIX: Save partners
+                photoFit: (document.getElementById('photoFit') ? document.getElementById('photoFit').value : 'cover')
+            };
+
+            const photoFile = document.getElementById('projectPhoto') ? document.getElementById('projectPhoto').files[0] : null;
+
+            async function finishSave(isUpdate, id) {
+                closeSubmitModal();
+                await loadDashboard();
+                alert(isUpdate ? 'Project updated successfully!' : 'Project submitted successfully!');
+            }
+
+            // If editing an existing project
+            if (window.editProjectId) {
+                const existing = await window.getProjectById(window.editProjectId);
+                if (!existing) { alert('Original project not found'); return; }
+
+                // If photoFile present, read it; otherwise preserve existing.photo
+                if (photoFile) {
+                    if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
+                    const reader = new FileReader();
+                    reader.onload = async function (evt) {
+                        data.photo = evt.target.result;
+                        // If it was a draft, change to pending. If it was already pending/approved, keep it.
+                        data.status = existing.status === 'draft' ? 'pending' : (existing.status || 'pending');
+                        if (await window.updateProject(window.editProjectId, data)) {
+                            await finishSave(true, window.editProjectId);
+                            window.editProjectId = null;
+                        }
+                    };
+                    reader.readAsDataURL(photoFile);
+                } else {
+                    data.photo = existing.photo || '';
+                    // If it was a draft, change to pending. If it was already pending/approved, keep it.
+                    data.status = existing.status === 'draft' ? 'pending' : (existing.status || 'pending');
+                    if (await window.updateProject(window.editProjectId, data)) {
+                        await finishSave(true, window.editProjectId);
+                        window.editProjectId = null;
+                    }
+                }
+                return;
+            }
+
+            // New project submission
+            const project = {
+                // id: Date.now(), // DO NOT set ID manually, let Firestore generate it
+                ...data,
+                status: 'pending',
+                submittedAt: new Date().toISOString()
+            };
+
+            if (photoFile) {
+                if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
+                const reader = new FileReader();
+                reader.onload = async function (evt) {
+                    project.photo = evt.target.result;
+                    await window.saveProject(project);
+                    await finishSave(false, project.id);
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                project.photo = '';
+                await window.saveProject(project);
+                await finishSave(false, project.id);
+            }
+        });
+
+
+        // Handle Save as Draft action
+        const saveDraftBtn = document.getElementById('saveDraftBtn');
+        if (saveDraftBtn) {
+            saveDraftBtn.addEventListener('click', async function () {
+                // gather same data as submit but set status to draft
+
+                // let currentSession = typeof window.getCurrentSession === 'function' ? window.getCurrentSession() : null; // Re-fetch session for form submission
+
+                // Check for active session before proceeding
+                if (!session || !session.erpId) {
+                    alert('Please log in to save a draft.');
+
+                    return;
+                }
+                const title = document.getElementById('projectTitle').value.trim();
+                const description = document.getElementById('projectDescription').value.trim();
+                const githubLink = document.getElementById('githubLink').value.trim();
+                const otherTech = document.getElementById('otherTech').value.trim();
+
+                const techStackCheckboxes = document.querySelectorAll('input[name="techStack"]:checked');
+                const techStack = Array.from(techStackCheckboxes).map(cb => cb.value);
+                if (otherTech) techStack.push(otherTech);
+                if (techStack.length === 0) { alert('Please select at least one technology.'); return; }
+
+                // Collect partners
+                const partners = [];
+                const partnerRows = document.querySelectorAll('.partner-row');
+                partnerRows.forEach(row => {
+                    const name = row.querySelector('.partner-name').value.trim();
+                    const erp = row.querySelector('.partner-erp').value.trim();
+                    if (name || erp) {
+                        partners.push({ name, erpId: erp });
+                    }
+                });
+
+                const data = {
+                    title: title,
+                    studentName: session.name || 'Unknown Student',
+                    erpId: session.erpId || 'UNKNOWN',
+                    department: session.department || 'Not Specified',
+                    degree: session.degree || 'Not Specified',
+                    year: document.getElementById('studentYear').value || session.year || 'Not Specified',
+                    academicYear: document.getElementById('academicYear').value || '2024-2025',
+                    description: description,
+                    githubLink: githubLink,
+                    techStack: techStack,
+                    partners: partners, // FIX: Save partners
+                    photoFit: (document.getElementById('photoFit') ? document.getElementById('photoFit').value : 'cover')
+                };
+
+                // tudentName: session.name,
+                //     erpId: session.erpId,
+                //     department: session.department,
+                //     degree: session.degree,
+                //     year: session.year,
+
+                const photoFile = document.getElementById('projectPhoto') ? document.getElementById('projectPhoto').files[0] : null;
+                const studentPhotoFile = document.getElementById('studentProfilePhoto') ? document.getElementById('studentProfilePhoto').files[0] : null;
+
+                function finishDraftSave(isUpdate) {
+                    closeSubmitModal();
+                    loadDashboard();
+                    alert(isUpdate ? 'Draft updated.' : 'Draft saved.');
+                }
+
+                // If editing
+                if (window.editProjectId) {
+                    const existing = await window.getProjectById(window.editProjectId);
+                    if (!existing) { alert('Original project not found'); return; }
+
+                    if (studentPhotoFile) {
+                        if (studentPhotoFile.size > 2 * 1024 * 1024) { alert('Profile photo too large (max 2MB)'); return; }
+                        const reader = new FileReader();
+                        // Wrap in promise to await
+                        await new Promise((resolve) => {
+                            reader.onload = function (evt) { data.studentPhoto = evt.target.result; resolve(); };
+                            reader.readAsDataURL(studentPhotoFile);
+                        });
+                    }
+
+                    if (photoFile) {
+                        if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
+                        const reader = new FileReader();
+                        reader.onload = async function (evt) {
+                            data.photo = evt.target.result;
+                            data.status = 'draft';
+                            if (await window.updateProject(window.editProjectId, data)) {
+                                finishDraftSave(true);
+                                window.editProjectId = null;
+                            }
+                        };
+                        reader.readAsDataURL(photoFile);
+                    } else {
+                        data.photo = existing.photo || '';
+                        data.status = 'draft';
+                        if (await window.updateProject(window.editProjectId, data)) {
+                            finishDraftSave(true);
+                            window.editProjectId = null;
+                        }
+                    }
+                    return;
+                }
+
+                // New draft
+                const project = {
+                    // id: Date.now(), // DO NOT set ID manually, let Firestore generate it
+                    ...data,
+                    status: 'draft',
+                    submittedAt: new Date().toISOString()
+                };
+
+                if (studentPhotoFile) {
+                    if (studentPhotoFile.size > 2 * 1024 * 1024) { alert('Profile photo too large (max 2MB)'); return; }
+                    const reader = new FileReader();
+                    await new Promise((resolve) => {
+                        reader.onload = function (evt) { project.studentPhoto = evt.target.result; resolve(); };
+                        reader.readAsDataURL(studentPhotoFile);
+                    });
+                }
+
+                if (photoFile) {
+                    if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
+                    const reader = new FileReader();
+                    reader.onload = async function (evt) { project.photo = evt.target.result; await window.saveProject(project); finishDraftSave(false); };
+                    reader.readAsDataURL(photoFile);
+                } else {
+                    project.photo = '';
+                    await window.saveProject(project);
+                    finishDraftSave(false);
+                }
+            });
+        }
+
+        async function publishProjectUI(projectId) {
+            if (!confirm('Publish this draft?')) return;
+            if (await window.publishProject(projectId)) {
+                await loadDashboard();
+                alert('Draft published successfully.');
+            } else {
+                alert('Failed to publish draft.');
+            }
+        }
+
+        async function editProject(projectId) {
+            const project = await window.getProjectById(projectId);
+            if (!project) return alert('Project not found');
+
+            // Prefill form fields
+            document.getElementById('projectTitle').value = project.title || '';
+            document.getElementById('projectDescription').value = project.description || '';
+            document.getElementById('githubLink').value = project.githubLink || '';
+            if (document.getElementById('academicYear')) {
+                document.getElementById('academicYear').value = project.academicYear || '2024-2025';
+            }
+            if (document.getElementById('studentYear')) {
+                document.getElementById('studentYear').value = project.year || '';
+            }
+
+            // Set student photo preview
+            const studentPreview = document.getElementById('studentProfilePreview');
+            const studentPreviewContainer = document.getElementById('studentProfilePreviewContainer');
+            if (studentPreview && project.studentPhoto) {
+                studentPreview.src = project.studentPhoto;
+                studentPreviewContainer.style.display = 'block';
+            } else if (studentPreviewContainer) {
+                studentPreviewContainer.style.display = 'none';
+            }
+            document.getElementById('otherTech').value = '';
+            // Clear checkboxes then set
+            document.querySelectorAll('input[name="techStack"]').forEach(cb => cb.checked = false);
+            if (Array.isArray(project.techStack)) {
+                project.techStack.forEach(tech => {
+                    const cb = Array.from(document.querySelectorAll('input[name="techStack"]')).find(x => x.value === tech);
+                    if (cb) cb.checked = true;
+                });
+            }
+
+            // Prefill partners - FIX
+            const partnersContainer = document.getElementById('partnersContainer');
+            if (partnersContainer) {
+                partnersContainer.innerHTML = '';
+                if (Array.isArray(project.partners) && project.partners.length > 0) {
+                    project.partners.forEach((partner, index) => {
+                        const row = document.createElement('div');
+                        row.className = 'partner-row';
+                        row.style = 'display: flex; gap: 10px; margin-bottom: 10px;';
+                        row.innerHTML = `
+                            <input type="text" class="partner-name form-input" placeholder="Partner ${index + 1} Name" value="${escapeHtml(partner.name || '')}">
+                            <input type="text" class="partner-erp form-input" placeholder="Partner ${index + 1} ERP ID" value="${escapeHtml(partner.erpId || '')}">
+                            ${index > 0 ? `<button type="button" class="btn btn-danger btn-small remove-partner-btn">&times;</button>` : ''}
+                        `;
+                        partnersContainer.appendChild(row);
+                        if (index > 0) {
+                            row.querySelector('.remove-partner-btn').addEventListener('click', function () {
+                                row.remove();
+                            });
+                        }
+                    });
+                } else {
+                    // Default empty row if no partners
+                    partnersContainer.innerHTML = `
+                        <div class="partner-row" style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <input type="text" class="partner-name form-input" placeholder="Partner 1 Name">
+                            <input type="text" class="partner-erp form-input" placeholder="Partner 1 ERP ID">
+                        </div>
+                    `;
+                }
+            }
+
+            // Set photo preview if exists
+            if (project.photo) {
+                if (window.setEditPreview) window.setEditPreview(project.photo, project.photoFit || 'cover');
+            }
+            if (document.getElementById('photoFit')) document.getElementById('photoFit').value = project.photoFit || 'cover';
+
+            // Set edit mode and show modal
+            window.editProjectId = projectId;
+            const deleteBtn = document.getElementById('deleteProjectBtn');
+            const submitBtnText = document.querySelector('#projectForm button[type="submit"]');
+
+            if (deleteBtn) deleteBtn.style.display = 'inline-block';
+            if (submitBtnText) {
+                submitBtnText.textContent = project.status === 'draft' ? 'Publish Project' : 'Update Project';
+            }
+
+            document.getElementById('submitModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        async function removeProject(projectId) {
+            if (!confirm('Are you sure you want to delete this project?')) return;
+
+            // Soft-delete the project and allow undo
+            if (await window.markProjectDeleted(projectId)) {
+                loadDashboard();
+                const undo = async () => {
+                    if (await window.restoreProject(projectId)) {
+                        loadDashboard();
+                        alert('Project restored.');
+                    } else {
+                        alert('Failed to restore project.');
+                    }
+                };
+                if (typeof window.showUndoToast === 'function') {
+                    window.showUndoToast('Project deleted', undo, 8000);
+                }
+            } else {
+                alert('Failed to delete project. Please try again.');
+            }
+        }
+
+        async function deleteProjectCard(projectId) {
+            if (!confirm('Permanently delete this project? This cannot be undone.')) return;
+            if (await window.deleteProject(projectId)) {
+                await loadDashboard();
+                alert('Project deleted.');
+            } else {
+                alert('Failed to delete project.');
+            }
+        }
+
+        // Expose functions to window for onclick handlers in dynamically created HTML
+        window.publishProjectUI = publishProjectUI;
+        window.editProject = editProject;
+        window.deleteProjectCard = deleteProjectCard;
+        window.removeProject = removeProject;
+
+        // Permanent delete from modal (Delete Project button)
+        const deleteProjectBtn = document.getElementById('deleteProjectBtn');
+        if (deleteProjectBtn) {
+            deleteProjectBtn.addEventListener('click', async function () {
+                // If not editing an existing project, treat as Clear Form
+                if (!window.editProjectId) {
+                    document.getElementById('projectForm').reset();
+                    return;
+                }
+
+                if (!confirm('Permanently delete this project? This cannot be undone.')) return;
+
+                if (await window.deleteProject(window.editProjectId)) {
+                    closeSubmitModal();
+                    await loadDashboard();
+                    alert('Project permanently deleted.');
+                    window.editProjectId = null;
+                } else {
+                    alert('Failed to delete project.');
+                }
+            });
+        }
+
+        // Close modal on ESC
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeSubmitModal();
+            }
+        });
+
+        // Load dashboard
+        (async () => {
+            try {
+                await loadDashboard();
+                // #region agent log
+                // FIX: Commented out failing network call
+                // fetch('http://127.0.0.1:7242/ingest/674342ed-4704-4c38-9fa6-1062b82a5f17', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ location: 'student-dashboard.html:890', message: 'loadDashboard called on init', data: {}, timestamp: Date.now(), hypothesisId: 'D,E' }) }).catch(() => { });
+                // #endregion
+            } catch (err) {
+                console.error('Error loading dashboard:', err);
+            }
+        })();
+
+        /* ========================================================================
+           SOLUTION 2: MODERN APPROACH - addEventListener
+           
+           Instead of using onclick in HTML, attach event listeners in JavaScript.
+           Benefits:
+           - No need to pollute global scope
+           - Separation of concerns (HTML for structure, JS for behavior)
+           - Can add multiple listeners to same element
+           - Easier to test and maintain
+        ======================================================================== */
+
+        // Attach logout handler using addEventListener (modern approach)
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function (e) {
+                e.preventDefault();  // Prevent default link behavior
+                logoutUser();  // Call the imported function directly
+            });
+        }
+
+        /* ========================================================================
+           BONUS: INLINE MODULE IMPORTING
+           
+           If you have another inline script type="module" block that needs to access
+           functions from main.js, use this syntax:
+           
+           Example:
+               import { showSubmitForm } from './main.js';
+               
+               // Now you can use showSubmitForm directly
+               document.getElementById('myBtn').addEventListener('click', () => {
+                   showSubmitForm();
+               });
+        ======================================================================== */
+    </script>
+
+</body>
+
+</html>

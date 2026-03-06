@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Projects - Sankalp Software Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="Stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .student-profile-meta {
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        /* .student-profile-meta:hover {
+            background: rgba(0, 0, 0, 0.05) !important;
+            transform: translateX(5px);
+        } */
+
+        body.dark-theme .student-profile-meta {
+            /* background: rgb(14 23 32) !important; */
+            background-color: transparent !important;
+        }
+
+        .student-avatar {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-info div:first-child {
+            letter-spacing: 0.2px;
+        }
+
+        .student-profile-detail {
+            /* border-left: 4px solid var(--maroon) !important; */
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            grid-column: 1 / -1;
+            margin-bottom: 1rem;
+            padding: 10px;
+            background: var(--shadow);
+            border-top-right-radius: 8px;
+            /* border: 1px solid var(--border-gray); */
+        }
+
+        .student-year {
+            font-family: 'Instrument Serif';
+            font-size: 0.9rem;
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        body.dark-theme .student-profile-detail {
+            background: rgba(10 21 46) !important;
+            /* border-color: var(--maroon) !important; */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="college-info">
+                    <img src="ACS logo png.png" alt="College Logo" class="college-logo-image">
+                </div>
+                <div class="club-logo">
+                    <img src="removed_bg.png" alt="Club Logo" class="club-logo-image">
+                    <!-- <h2>Sankalp Software Club</h2> -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav-links"
+                aria-label="Toggle navigation">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">Browse Projects</a></li>
+                <li><a href="members.html">Members</a></li>
+                <!-- <li><a href="login.html">Login</a></li> -->
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <button id="themeToggle" class="btn btn-secondary btn-small theme-toggle" aria-pressed="false"
+                    aria-label="Toggle theme" title="Toggle theme" data-tooltip="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+
+            <div class="login">
+                <button style="background: none;border: none;"><a href="login.html"
+                        class="btn btn-secondary log">Login<span
+                            class="material-symbols-outlined avatar">login</span></a></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Title -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Student Projects Showcase</h1>
+            <p>Discover innovative projects created by our talented students</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <input type="text" id="searchInput" placeholder="Search projects..." class="search-input">
+
+                <!-- <select id="filterDepartment" class="filter-select">
+                    <option value="">All Departments</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                </select>
+
+                <select id="filterDegree" class="filter-select">
+                    <option value="">All Degrees</option>
+                    <option value="BSc">BSc</option>
+                    <option value="BCom">BCom</option>
+                    <option value="BA">BA</option>
+                    <option value="BCA">BCA</option>
+                </select> -->
+
+                <select id="academicYear" class="filter-select">
+                    <option value="">All Academic Years</option>
+                    <option value="2024-2025">2024-2025</option>
+                    <option value="2025-2026">2025-2026</option>
+                </select>
+
+                <select id="filterYear" class="filter-select">
+                    <option value="">All Years</option>
+                    <option value="FY">First Year</option>
+                    <option value="SY">Second Year</option>
+                    <option value="TY">Third Year</option>
+                </select>
+
+                <!-- <select id="filterStatus" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending</option>
+                </select>
+
+                <select id="sortBy" class="filter-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="title">By Title (A-Z)</option>
+                </select> -->
+
+                <button onclick="applyFilters()" class="btn btn-primary">Apply</button>
+                <button onclick="clearAllFilters()" class="btn btn-secondary clear">Clear All</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="container">
+            <div id="projectsContainer" class="projects-grid">
+                <!-- Projects will be loaded here dynamically -->
+            </div>
+            <div id="noProjectsMessage" class="no-projects" style="display: none;">
+                <p>No projects found. Be the first to submit!</p>
+                <a href="submit.html" class="btn btn-primary">Submit Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about fgrid">
+                    <h3>Sankalp Software Club</h3>
+                    <p>Building Tomorrow's Developers Today</p>
+                </div>
+                <div class="quick-links fgrid">
+                    <Ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Browse Projects</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </Ul>
+                </div>
+                <div class="social-media-links fgrid">
+                    <ul>
+                        <li><a href="#" class="social-link" aria-label="Facebook">Facebook</a></li>
+                        <li><a href="#" class="social-link" aria-label="Twitter">Twitter</a></li>
+                        <li><a href="#" class="social-link" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="dpu-stamp">&copy; 2025 Sankalp Software Club - Dr. D. Y. Patil College, Pimpri</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="storage.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module">
+        // Load and display all projects when page loads
+        document.addEventListener('DOMContentLoaded', async function () {
+            await displayProjects();
+
+            // Add event listeners for Enter key on search
+            document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+            // document.getElementById('searchInput').addEventListener('keypress', async function (e) {
+            //     if (e.key === 'Enter') {
+            //         await applyFilters();
+            //     }
+            // });
+
+            // Add event listeners to dropdowns for auto-filter (with safety checks for commented elements)
+            const addFilterListener = (id) => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('change', applyFilters);
+            };
+
+            addFilterListener('academicYear');
+            addFilterListener('filterDepartment');
+            addFilterListener('filterDegree');
+            addFilterListener('filterYear');
+            addFilterListener('filterStatus');
+            addFilterListener('sortBy');
+        });
+
+        // Function to display projects
+        async function displayProjects(projectsToDisplay = null) {
+            const container = document.getElementById('projectsContainer');
+            const noProjectsMsg = document.getElementById('noProjectsMessage');
+
+            // Get projects from storage or use filtered projects
+            let projects = projectsToDisplay || await window.getActiveProjects();
+
+            // Exclude drafts and soft-deleted projects from public listing
+            // FIX: window.getActiveProjects() already excludes drafts and deleted, but we only want approved for public
+            projects = projects.filter(p => p.status === 'approved');
+
+            // DEDUPLICATION LOGIC: Prevent showing the same project twice if it exists multiple times in DB
+            const uniqueProjects = [];
+            const seen = new Set();
+
+            projects.forEach(p => {
+                // Create a unique key based on title and student name
+                const key = `${p.title.trim().toLowerCase()}|${p.studentName.trim().toLowerCase()}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    uniqueProjects.push(p);
+                }
+            });
+
+            projects = uniqueProjects;
+
+            // Clear container
+            container.innerHTML = '';
+
+            // Check if there are projects
+            if (projects.length === 0) {
+                noProjectsMsg.style.display = 'block';
+                return;
+            }
+
+            noProjectsMsg.style.display = 'none';
+
+            // Create project cards
+            projects.forEach(function (project) {
+                const card = createProjectCard(project);
+                container.appendChild(card);
+            });
+        }
+
+        // Function to create minimized project card element
+        function createProjectCard(project) {
+            const card = document.createElement('div');
+            card.className = 'project-card';
+
+            // Status badge
+            const statusClass = project.status === 'approved' ? 'status-approved' : 'status-pending';
+            const statusText = project.status === 'approved' ? 'Approved' : 'Pending Review';
+
+            // Truncate description to 100 characters
+            const shortDescription = project.description.length > 100
+                ? project.description.substring(0, 100) + '...'
+                : project.description;
+
+            // Get first 3 tech stacks
+            const techStackDisplay = Array.isArray(project.techStack)
+                ? (project.techStack.slice(0, 3).join(', ') + (project.techStack.length > 3 ? '...' : ''))
+                : project.techStack;
+
+            card.innerHTML = `
+                <div class="project-image">
+                    ${project.photo ? `<a href="${escapeHtml(project.photo)}" target="_blank"><img src="${escapeHtml(project.photo)}" alt="${escapeHtml(project.title)}" class="${project.photoFit === 'contain' ? 'fit-contain' : ''}"></a>` : `<div class="placeholder-image">No Image</div>`}
+                </div>
+                <div class="project-header">
+                    <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                    <span class="status-badge ${statusClass}">${statusText}</span>
+                </div>
+                <div class="project-description-short">
+                    ${escapeHtml(shortDescription)}
+                </div>
+                <!-- STUDENT PROFILE SECTION - NEW -->
+                <div class="student-profile-meta">
+                    <div class="student-avatar">
+                        <span class="material-symbols-outlined" style="font-size: 24px; color: var(--maroon);">person</span>
+                    </div>
+                    <div class="student-info">
+                        <div style="font-family: 'Instrument Serif'; font-weight: 700; color: var(--navy-blue); font-size: 1.2rem; line-height: 1.2;">${escapeHtml(project.studentName)}</div>
+                        <div class="student-year">
+                            Year: ${escapeHtml(project.year)} | AY: ${escapeHtml(project.academicYear || '2024-2025')}
+                        </div>
+                        ${Array.isArray(project.partners) && project.partners.length > 0 ? `
+                            <div class="partners-mini" style="font-size: 0.8rem; color: #666; margin-top: 4px;">
+                                <strong>Partners:</strong> ${project.partners.map(p => escapeHtml(p.name)).join(', ')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <!-- OLD META STRUCTURE - COMMENTED OUT
+                <div class="project-meta">
+                    <span class="meta-item"><strong>Student:</strong> ${escapeHtml(project.studentName)}</span>
+                    <span class="meta-item"><strong>Year:</strong> ${escapeHtml(project.year)}</span>
+                    <span class="meta-item"><strong>Dept:</strong> ${escapeHtml(project.department || 'Not specified')}</span>
+                    <span class="meta-item"><strong>Degree:</strong> ${escapeHtml(project.degree || 'Not specified')}</span>
+                </div>
+                -->
+                <div class="project-tech-short">
+                    <strong>Tech:</strong> ${escapeHtml(techStackDisplay)}
+                </div>
+                <div class="project-footer">
+                    <button onclick="showProjectDetails('${project.id}')" class="btn btn-primary btn-small">
+                        View Details
+                    </button>
+                    <span class="project-date">${new Date(project.submittedAt).toLocaleDateString()}</span>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Function to show project details in modal
+        async function showProjectDetails(projectId) {
+            const project = await window.getProjectById(projectId);
+            if (!project) return;
+
+            const techStackDisplay = Array.isArray(project.techStack)
+                ? project.techStack.join(', ')
+                : project.techStack;
+
+            const statusClass = project.status === 'approved' ? 'status-approved' : 'status-pending';
+            const statusText = project.status === 'approved' ? '✓ Approved' : '⏳ Pending Review';
+
+            const modalContent = `
+                <div class="modal-overlay" onclick="closeModal()">
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        
+                        <div class="modal-header">
+                            <h2>${escapeHtml(project.title)}</h2>
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                        </div>
+                        
+                        <div class="modal-body">
+                            <div class="detail-image" style="margin-bottom: 1rem;">
+                                ${project.photo ? `<a href="${escapeHtml(project.photo)}" target="_blank"><img src="${escapeHtml(project.photo)}" alt="${escapeHtml(project.title)}" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;"></a>` : ''}
+                            </div>
+                            <!-- STUDENT PROFILE SECTION (MODAL) - NEW -->
+                            <div class="detail-row student-profile-detail">
+                                <div class="student-avatar" style="width: 50px; height: 50px; border-radius: 50%; background: var(--border-gray); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--maroon); flex-shrink: 0;">
+                                    ${project.studentPhoto ? `<img src="${escapeHtml(project.studentPhoto)}" style="width:100%; height:100%; object-fit:cover;">` : `<span class="material-symbols-outlined" style="font-size: 32px; color: var(--maroon);">person</span>`}
+                                </div>
+                                <div class="student-info">
+                                    <div style="font-weight: 700; color: var(--maroon); font-size: 1.1rem; line-height: 1.2;">${escapeHtml(project.studentName)}</div>
+                                    <div style="font-family: 'Instrument Serif'; font-size: 1rem; color: var(--black); font-weight: 500;">
+                                        ${escapeHtml(project.year)} Student | Academic Year: ${escapeHtml(project.academicYear || '2024-2025')}
+                                    </div>
+                                    ${Array.isArray(project.partners) && project.partners.length > 0 ? `
+                                        <div class="partners-list" style="margin-top: 5px; font-size: 0.9rem;">
+                                            <strong>Team Partners:</strong>
+                                            <ul style="margin: 5px 0 0 15px; padding: 0;">
+                                                ${project.partners.map(p => `<li>${escapeHtml(p.name)} ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <!-- PREVIOUS ROWS - COMMENTED OUT
+                            <div class="detail-row">
+                                <strong>Student Name:</strong>
+                                <span>${escapeHtml(project.studentName)}</span>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <strong>Department:</strong>
+                                <span>${escapeHtml(project.department || 'Not specified')}</span>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <strong>Degree:</strong>
+                                <span>${escapeHtml(project.degree || 'Not specified')}</span>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <strong>Academic Year:</strong>
+                                <span>${escapeHtml(project.year)}</span>
+                            </div>
+                            -->
+                            
+                            <div class="detail-section">
+                                <strong>Project Description:</strong>
+                                <p>${escapeHtml(project.description)}</p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <strong>Technologies Used:</strong>
+                                <div class="tech-tags">
+                                    ${Array.isArray(project.techStack)
+                    ? project.techStack.map(tech =>
+                        `<span class="tech-tag">${escapeHtml(tech)}</span>`
+                    ).join('')
+                    : `<span class="tech-tag">${escapeHtml(project.techStack)}</span>`
+                }
+                                </div>
+                            </div>
+                            
+                            ${project.githubLink ? `
+                                <div class="detail-row">
+                                    <strong>GitHub Repository:</strong>
+                                    <a href="${escapeHtml(project.githubLink)}" target="_blank" class="github-link">
+                                        ${escapeHtml(project.githubLink)}
+                                    </a>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="detail-row">
+                                <strong>Submitted On:</strong>
+                                <span>${new Date(project.submittedAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-footer">
+                            ${project.githubLink ?
+                    `<a href="${escapeHtml(project.githubLink)}" target="_blank" class="btn btn-github">
+                                    View on GitHub
+                                </a>` : ''
+                }
+                            <button onclick="closeModal()" class="btn btn-secondary">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add modal to body
+            const modalDiv = document.createElement('div');
+            modalDiv.id = 'projectModal';
+            modalDiv.innerHTML = modalContent;
+            document.body.appendChild(modalDiv);
+
+            // Prevent body scroll when modal is open
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close modal
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            if (modal) {
+                modal.remove();
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Function to apply all filters
+        async function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            // Handle filters that might be commented out in HTML
+            const deptEl = document.getElementById('filterDepartment');
+            const degreeEl = document.getElementById('filterDegree');
+            const statusEl = document.getElementById('filterStatus');
+            const ayEl = document.getElementById('academicYear');
+
+            const department = deptEl ? deptEl.value : '';
+            const degree = degreeEl ? degreeEl.value : '';
+            const status = statusEl ? statusEl.value : '';
+            const yearEl = document.getElementById('filterYear');
+            const year = yearEl ? yearEl.value : '';
+            const academicYear = ayEl ? ayEl.value : '';
+            const sortByEl = document.getElementById('sortBy');
+            const sortBy = sortByEl ? sortByEl.value : 'newest';
+
+            let projects = await window.getAllProjects();
+
+            console.log('Total projects:', projects.length);
+            console.log('Filters:', { searchTerm, department, degree, year, status, sortBy, academicYear });
+
+            // Apply search filter
+            if (searchTerm) {
+                projects = projects.filter(function (project) {
+                    const titleMatch = (project.title || '').toLowerCase().includes(searchTerm);
+                    const nameMatch = (project.studentName || '').toLowerCase().includes(searchTerm);
+                    const descMatch = (project.description || '').toLowerCase().includes(searchTerm);
+                    const techMatch = (Array.isArray(project.techStack)
+                        ? project.techStack.join(' ')
+                        : (project.techStack || '')).toLowerCase().includes(searchTerm);
+
+                    return titleMatch || nameMatch || descMatch || techMatch;
+                });
+            }
+
+            // Apply Academic Year filter
+            if (academicYear) {
+                projects = projects.filter(p => {
+                    if (p.academicYear) return p.academicYear === academicYear;
+                    // Fallback for older projects: treat missing AY as 2024-2025
+                    if (academicYear === '2024-2025') return true;
+                    return false;
+                });
+            }
+
+            // Apply department filter
+            if (department) {
+                projects = projects.filter(function (p) {
+                    return p.department === department;
+                });
+                console.log('After department filter:', projects.length);
+            }
+
+            // Apply degree filter
+            if (degree) {
+                projects = projects.filter(function (p) {
+                    return p.degree === degree;
+                });
+                console.log('After degree filter:', projects.length);
+            }
+
+            // Apply year filter
+            if (year) {
+                projects = projects.filter(function (p) {
+                    return p.year === year;
+                });
+                console.log('After year filter:', projects.length);
+            }
+
+            // Apply status filter
+            if (status) {
+                projects = projects.filter(function (p) {
+                    return p.status === status;
+                });
+                console.log('After status filter:', projects.length);
+            }
+
+            // Apply sorting
+            projects.sort(function (a, b) {
+                const dateA = a.submittedAt ? new Date(a.submittedAt).getTime() : 0;
+                const dateB = b.submittedAt ? new Date(b.submittedAt).getTime() : 0;
+                const titleA = (a.title || '').toLowerCase();
+                const titleB = (b.title || '').toLowerCase();
+
+                if (sortBy === 'oldest') {
+                    return dateA - dateB;
+                } else if (sortBy === 'title') {
+                    return titleA.localeCompare(titleB);
+                } else {
+                    // default: newest
+                    return dateB - dateA;
+                }
+            });
+
+            console.log('Final projects to display:', projects.length);
+            displayProjects(projects);
+        }
+
+        // Function to clear all filters
+        function clearAllFilters() {
+            const safeReset = (id, value = '') => {
+                const el = document.getElementById(id);
+                if (el) el.value = value;
+            };
+
+            safeReset('searchInput');
+            safeReset('academicYear');
+            safeReset('filterDepartment');
+            safeReset('filterDegree');
+            safeReset('filterYear');
+            safeReset('filterStatus');
+            safeReset('sortBy', 'newest');
+
+            displayProjects();
+        }
+
+        //  document.getElementById('searchInput').value = '';
+        //     document.getElementById('filterDepartment').value = '';
+        //     document.getElementById('filterDegree').value = '';
+        //     document.getElementById('filterYear').value = '';
+        //     document.getElementById('filterStatus').value = '';
+        //     document.getElementById('sortBy').value = 'newest';
+
+        // Helper function to escape HTML and prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Expose functions to window
+        window.applyFilters = applyFilters;
+        window.clearAllFilters = clearAllFilters;
+        window.showProjectDetails = showProjectDetails;
+        window.closeModal = closeModal;
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+config.js
+node_modules/
+.DS_Store
+*.zip
+Material_Symbols_Outlined,Material_Symbols_Rounded,Material_Symbols_Sharp.zip
+

@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sankalp Software Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="college-info">
+                    <img src="ACS logo png.png" alt="College Logo" class="college-logo-image">
+                    <!-- <h1>Dr. D. Y. Patil Arts, Commerce & Science College</h1>
+                    <p class="location">Pimpri, Pune</p> -->
+                </div>
+                <div class="club-logo">
+                    <img src="removed_bg.png" alt="Sankalp Software Club Admin Panel" class="header-logo">
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav-links"
+                aria-label="Toggle navigation">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#overview" class="active" onclick="showTab('overview')">Overview</a></li>
+                <li><a href="#pending" onclick="showTab('pending')">Pending Approvals</a></li>
+                <li><a href="#approved" onclick="showTab('approved')">Approved Projects</a></li>
+                <li><a href="#members" onclick="showTab('members')">Members</a></li>
+                <li><a href="#" onclick="logoutUser(); return false;">Logout</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <button id="themeToggle" class="btn btn-secondary btn-small theme-toggle" aria-pressed="false"
+                    aria-label="Toggle theme" title="Toggle theme" data-tooltip="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="user-info" id="userInfo"></div>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <!-- Overview Tab -->
+            <div id="overviewTab" class="tab-content">
+                <h1 class="dashboard-title">Admin Dashboard</h1>
+
+                <!-- Stats Cards -->
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <h3 class="stat-number" id="totalProjects">0</h3>
+                        <p class="stat-label">Total Projects</p>
+                    </div>
+                    <div class="stat-card stat-pending">
+                        <h3 class="stat-number" id="pendingCount">0</h3>
+                        <p class="stat-label">Pending Review</p>
+                    </div>
+                    <div class="stat-card stat-approved">
+                        <h3 class="stat-number" id="approvedCount">0</h3>
+                        <p class="stat-label">Approved</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-number" id="totalStudents">0</h3>
+                        <p class="stat-label">Total Students</p>
+                    </div>
+                </div>
+
+                <!-- Recent Projects -->
+                <div class="admin-section">
+                    <h2>Recent Submissions</h2>
+                    <div id="recentProjects" class="projects-grid"></div>
+                </div>
+            </div>
+
+            <!-- Pending Approvals Tab -->
+            <div id="pendingTab" class="tab-content" style="display: none;">
+                <h1 class="dashboard-title">Pending Approvals</h1>
+                <div id="pendingProjects" class="projects-grid"></div>
+                <div id="noPending" class="no-projects" style="display: none;font-family: 'Instrument Serif';">
+                    <p>No pending projects to review.</p>
+                </div>
+            </div>
+
+            <!-- Approved Projects Tab -->
+            <div id="approvedTab" class="tab-content" style="display: none;">
+                <h1 class="dashboard-title">Approved Projects</h1>
+                <div id="approvedProjects" class="projects-grid"></div>
+                <div id="noApproved" class="no-projects" style="display: none;">
+                    <p>No approved projects yet.</p>
+                </div>
+            </div>
+
+            <!-- Members Tab -->
+            <div id="membersTab" class="tab-content" style="display: none;">
+                <h1 class="dashboard-title">Club Members</h1>
+
+                <!-- Manage Members Form (Admin/Master only) -->
+                <div class="members-manage">
+                    <h3>Manage Members</h3>
+                    <form id="memberForm" onsubmit="return false;">
+                        <input type="hidden" id="editMode" value="">
+                        <div class="form-row">
+                            <input type="text" id="memberName" placeholder="Full Name" required>
+                            <input type="text" id="memberErp" placeholder="ERP ID (unique)" required>
+                        </div>
+                        <div class="form-row">
+
+                            <select id="memberType" placeholder="Select Type">
+                                <option value="" disabled selected>Select Type</option>
+                                <!-- <option value="admin">Admin</option> -->
+                                <option value="faculty">Faculty</option>
+                                <option value="core">Core</option>
+                                <option value="student">Member</option>
+                                <!-- <option value="master">Master</option> -->
+                            </select>
+                            <input type="text" id="memberRole" placeholder="Role / Title (optional)">
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="memberDept" placeholder="Department/Degree">
+                            <select id="memberYear">
+                                <option value="">Year (if student)
+                                </option>
+                                <option value="FY">FY</option>
+                                <option value="SY">SY</option>
+                                <option value="TY">TY</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <input type="email" id="memberEmail" placeholder="Email (required)">
+                            <!-- <input type="url" id="memberPhoto" placeholder="Photo URL (optional)"> -->
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="width: 100%;">
+                                <label for="memberPhotoFile"
+                                    style="font-size: 0.9rem; color: #666; display: block; margin-bottom: 5px;">Member
+                                    Photo (Optional)</label>
+                                <div id="memberPhotoPreviewContainer"
+                                    style="margin-bottom: 10px; display: none; position: relative; width: 100px; height: 100px;">
+                                    <img id="memberPhotoPreview" src="" alt="Preview"
+                                        style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--maroon);">
+                                    <button type="button" id="removeMemberPhotoBtn"
+                                        style="position: absolute; top: 0; right: 0; background: red; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer;">&times;</button>
+                                </div>
+                                <input type="file" id="memberPhotoFile" accept="image/*" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <input type="password" id="memberPassword"
+                                placeholder="Password (required for Admin/Master)">
+                        </div>
+                        <div id="memberStatus" class="member-status" style="display:none"></div>
+                        <div class="form-actions">
+                            <button type="button" id="saveMemberBtn" class="btn btn-primary">Save</button>
+                            <button type="button" id="cancelEditBtn" class="btn btn-secondary"
+                                style="display:none">Cancel</button>
+                            <button type="button" id="addMemberBtn" class="btn btn-success">Add New</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="members-section">
+                    <h2>Faculty & Admin Members</h2>
+                    <div id="facultyMembers" class="members-grid"></div>
+                </div>
+
+                <div class="members-section">
+                    <h2>Core Team Members</h2>
+                    <div id="coreMembers" class="members-grid"></div>
+                </div>
+
+                <!-- <div class="members-section">
+                    <h2>Student Members</h2>
+                    <div id="studentMembers" class="members-grid"></div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content modal-large" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+            <div id="projectModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about fgrid">
+                    <h3>Sankalp Software Club</h3>
+                    <p>Building Tomorrow's Developers Today</p>
+                </div>
+                <div class="quick-links fgrid">
+                    <Ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Browse Projects</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </Ul>
+                </div>
+                <div class="social-media-links fgrid">
+                    <ul>
+                        <li><a href="#" class="social-link" aria-label="Facebook">Facebook</a></li>
+                        <li><a href="#" class="social-link" aria-label="Twitter">Twitter</a></li>
+                        <li><a href="#" class="social-link" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="dpu-stamp">&copy; 2025 Sankalp Software Club - Dr. D. Y. Patil College, Pimpri</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="storage.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module">
+        // Import authentication and storage functions
+        import { protectPage, getCurrentSession, getUsers, getUserByErp, updateUser, deleteUser, logoutUser } from './auth.js';
+        import { getAllProjects, getProjectById, updateProject, deleteProject } from './storage.js';
+
+        // Protect page
+        protectPage('admin');
+
+        // Load user info
+        const session = getCurrentSession();
+        document.getElementById('userInfo').innerHTML = `
+            <span>${session.name} - ${session.role || 'Admin'}</span>
+        `;
+
+        // Tab switching
+        async function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+            event.target.classList.add('active');
+
+            if (tabName === 'pending') await loadPendingProjects();
+            if (tabName === 'approved') await loadApprovedProjects();
+            if (tabName === 'members') await loadMembers();
+        }
+
+        // Load overview data
+        async function loadOverview() {
+            const projects = await getAllProjects();
+            const users = await getUsers();
+            const students = users.filter(u => u.type === 'student');
+
+            document.getElementById('totalProjects').textContent = projects.length;
+            document.getElementById('pendingCount').textContent = projects.filter(p => p.status === 'pending').length;
+            document.getElementById('approvedCount').textContent = projects.filter(p => p.status === 'approved').length;
+            document.getElementById('totalStudents').textContent = students.length;
+
+            // Show recent 6 projects
+            const recent = projects.slice(-6).reverse();
+            displayProjects(recent, 'recentProjects', true);
+        }
+
+        // Display projects
+        function displayProjects(projects, containerId, showActions = false) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            if (projects.length === 0) {
+                return;
+            }
+
+            // DEDUPLICATION: Ensure unique display based on Title + Student Name
+            const uniqueProjects = [];
+            const seen = new Set();
+            projects.forEach(p => {
+                const key = `${p.title.trim().toLowerCase()}|${p.studentName.trim().toLowerCase()}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    uniqueProjects.push(p);
+                }
+            });
+
+            uniqueProjects.forEach(project => {
+                const statusClass = project.status === 'approved' ? 'status-approved' : 'status-pending';
+                const statusText = project.status === 'approved' ? '✓ Approved' : '⏳ Pending';
+
+                const techDisplay = Array.isArray(project.techStack)
+                    ? project.techStack.slice(0, 3).join(', ') + (project.techStack.length > 3 ? '...' : '')
+                    : project.techStack;
+
+                const card = document.createElement('div');
+                card.className = 'project-card admin-project-card';
+                card.innerHTML = `
+                    <div class="project-image">
+                        ${project.photo ? `<a href="${escapeHtml(project.photo)}" target="_blank"><img src="${escapeHtml(project.photo)}" alt="${escapeHtml(project.title)}" class="${project.photoFit === 'contain' ? 'fit-contain' : ''}"></a>` : `<div class="placeholder-image">No Image</div>`}
+                    </div>
+                    <div class="project-header">
+                        <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="project-description-short">
+                        ${escapeHtml(project.description.substring(0, 100))}...
+                    </div>
+                    <div class="project-meta">
+                        <span class="meta-item"><strong>Student:</strong> ${escapeHtml(project.studentName)}</span>
+                        <!-- <span class="meta-item"><strong>ERP:</strong> ${escapeHtml(project.erpId)}</span> -->
+                        <span class="meta-item"><strong>Year:</strong> ${escapeHtml(project.year)}</span> 
+                        <!--<span class="meta-item"><strong>Dept:</strong> ${escapeHtml(project.department || 'N/A')}</span>-->
+                    </div>
+                    <div class="project-tech-short">
+                        <strong>Tech:</strong> ${escapeHtml(techDisplay)}
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-date">${new Date(project.submittedAt).toLocaleDateString()}</span>
+                        <div class="admin-actions">
+                            <button onclick="viewProjectDetails('${project.id}')" class="btn btn-primary btn-small">View Details</button>
+                            ${showActions && project.status === 'pending' ? `
+                                <button onclick="approveProject('${project.id}')" class="btn btn-success btn-small">Approve</button>
+                                <button onclick="rejectProject('${project.id}')" class="btn btn-danger btn-small">Reject</button>
+                            ` : ''}
+                            ${showActions && project.status === 'approved' ? `
+                                <button onclick="revokeApproval('${project.id}')" class="btn btn-warning btn-small">Revoke</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Load pending projects
+        async function loadPendingProjects() {
+            const projects = await getAllProjects();
+            const pending = projects.filter(p => p.status === 'pending');
+
+            const container = document.getElementById('pendingProjects');
+            const noMsg = document.getElementById('noPending');
+
+            if (pending.length === 0) {
+                container.innerHTML = '';
+                noMsg.style.display = 'block';
+            } else {
+                noMsg.style.display = 'none';
+                displayProjects(pending, 'pendingProjects', true);
+            }
+        }
+
+        // Load approved projects
+        async function loadApprovedProjects() {
+            const projects = await getAllProjects();
+            const approved = projects.filter(p => p.status === 'approved');
+
+            const container = document.getElementById('approvedProjects');
+            const noMsg = document.getElementById('noApproved');
+
+            if (approved.length === 0) {
+                container.innerHTML = '';
+                noMsg.style.display = 'block';
+            } else {
+                noMsg.style.display = 'none';
+                displayProjects(approved, 'approvedProjects', true);
+            }
+        }
+
+        // View project details
+        async function viewProjectDetails(projectId) {
+            const project = await getProjectById(projectId);
+            if (!project) return;
+
+            const techStackDisplay = Array.isArray(project.techStack)
+                ? project.techStack.join(', ')
+                : project.techStack;
+
+            const statusClass = project.status === 'approved' ? 'status-approved' : 'status-pending';
+            const statusText = project.status === 'approved' ? '✓ Approved' : '⏳ Pending Review';
+
+            document.getElementById('projectModalContent').innerHTML = `
+                <div class="modal-header">
+                    <h2>${escapeHtml(project.title)}</h2>
+                    <span class="status-badge ${statusClass}">${statusText}</span>
+                </div>
+                
+                <div class="modal-body">
+                     <div class="detail-image" style="margin-bottom: 1rem;">
+                        ${project.photo ? `<a href="${escapeHtml(project.photo)}" target="_blank"><img src="${escapeHtml(project.photo)}" alt="${escapeHtml(project.title)}" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;"></a>` : ''}
+                    </div>
+                    <!-- STUDENT PROFILE SECTION (MODAL) -->
+                    <div class="detail-row student-profile-detail" style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; padding: 12px; background: rgba(0,0,0,0.03);">
+                        <div class="student-avatar" style="width: 60px; height: 60px; border-radius: 50%; background: var(--border-gray); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--maroon); flex-shrink: 0;">
+                            ${project.studentPhoto ? `<img src="${escapeHtml(project.studentPhoto)}" style="width:100%; height:100%; object-fit:cover;">` : `<span class="material-symbols-outlined" style="font-size: 32px; color: var(--maroon);">person</span>`}
+                        </div>
+                        <div class="student-info">
+                            <div class="admstuname">${escapeHtml(project.studentName)}</div>
+                            <div class="admstuyear">
+                                ${escapeHtml(project.year)} Student | ERP: ${escapeHtml(project.erpId)}<br>
+                                AY: ${escapeHtml(project.academicYear || '2024-2025')}
+                            </div>
+                            ${Array.isArray(project.partners) && project.partners.length > 0 ? `
+                                <div class="partners-list" style="margin-top: 8px; font-size: 0.85rem;">
+                                    <strong>Team Partners:</strong>
+                                    <ul style="margin: 3px 0 0 15px; padding: 0;">
+                                        ${project.partners.map(p => `<li>${escapeHtml(p.name)} ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <strong>Project Description:</strong>
+                        <p>${escapeHtml(project.description)}</p>
+                    </div>
+                    <div class="detail-section">
+                        <strong>Technologies Used:</strong>
+                        <div class="tech-tags">
+                            ${Array.isArray(project.techStack)
+                    ? project.techStack.map(tech => `<span class="tech-tag">${escapeHtml(tech)}</span>`).join('')
+                    : `<span class="tech-tag">${escapeHtml(project.techStack)}</span>`}
+                        </div>
+                    </div>
+                    ${project.githubLink ? `
+                        <div class="detail-row">
+                            <strong>GitHub:</strong>
+                            <a href="${escapeHtml(project.githubLink)}" target="_blank" class="github-link">${escapeHtml(project.githubLink)}</a>
+                        </div>
+                    ` : ''}
+                    <div class="detail-row">
+                        <strong>Submitted:</strong>
+                        <span>${new Date(project.submittedAt).toLocaleString()}</span>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    ${project.status === 'pending' ? `
+                        <button onclick="approveProject('${project.id}')" class="btn btn-success">Approve Project</button>
+                        <button onclick="rejectProject('${project.id}')" class="btn btn-danger">Reject Project</button>
+                    ` : `
+                        <button onclick="revokeApproval('${project.id}')" class="btn btn-warning">Revoke Approval</button>
+                    `}
+                    <button onclick="closeProjectModal()" class="btn btn-secondary">Close</button>
+                </div>
+            `;
+
+            document.getElementById('projectModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Approve project
+        async function approveProject(projectId) {
+            if (confirm('Approve this project?')) {
+                await updateProject(projectId, { status: 'approved' });
+                closeProjectModal();
+                await loadOverview();
+                alert('Project approved successfully!');
+            }
+        }
+
+        // Reject project
+        async function rejectProject(projectId) {
+            if (confirm('Reject and delete this project? This cannot be undone.')) {
+                await deleteProject(projectId);
+                closeProjectModal();
+                await loadOverview();
+                alert('Project rejected and deleted.');
+            }
+        }
+
+        // Revoke approval
+        async function revokeApproval(projectId) {
+            if (confirm('Revoke approval and move back to pending?')) {
+                await updateProject(projectId, { status: 'pending' });
+                closeProjectModal();
+                await loadOverview();
+                alert('Approval revoked.');
+            }
+        }
+
+        // Load members (core/faculty/students)
+        async function loadMembers() {
+            const users = await getUsers();
+            // Faculty + Admins combined, shown first
+            const faculty = users.filter(u => u.type === 'faculty' || u.type === 'admin');
+            // Core members are distinct
+            const core = users.filter(u => u.type === 'core');
+            // FIX: Do not add students to the display as per request
+            const students = []; // users.filter(u => u.type === 'student');
+
+            // Show full details for all member lists in admin dashboard
+            displayMembers(faculty, 'facultyMembers');
+            displayMembers(core, 'coreMembers');
+            // displayMembers(students, 'studentMembers');
+
+            setupMemberForm();
+        }
+
+        function displayMembers(members, containerId, opts = {}) {
+            const container = document.getElementById(containerId);
+            // FIX: Add safety check
+            if (!container) {
+                console.warn(`Container with ID '${containerId}' not found.`);
+                return;
+            }
+            container.innerHTML = '';
+
+            if (members.length === 0) {
+                container.innerHTML = '<p>No members yet.</p>';
+                return;
+            }
+
+            // DEDUPLICATION: Ensure unique display based on ERP ID
+            const uniqueMembers = [];
+            const seen = new Set();
+            members.forEach(m => {
+                if (m.erpId && !seen.has(m.erpId)) {
+                    seen.add(m.erpId);
+                    uniqueMembers.push(m);
+                } else if (!m.erpId) {
+                    // If no ERP ID (shouldn't happen), assume unique
+                    uniqueMembers.push(m);
+                }
+            });
+
+            uniqueMembers.forEach((member, idx) => {
+                const card = document.createElement('div');
+                card.className = 'member-card';
+
+                // Details column
+                const details = document.createElement('div');
+                details.className = 'member-details';
+
+                const img = document.createElement('img');
+                img.className = 'member-photo';
+                img.src = member.photo || 'ACS logo png.png';
+                img.alt = escapeHtml(member.name);
+
+                const info = document.createElement('div');
+                info.style.flex = '1';
+
+                const h = document.createElement('h3');
+                h.innerHTML = escapeHtml(member.name);
+                info.appendChild(h);
+
+                if (member.email) {
+                    const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>Email:</strong> ${escapeHtml(member.email)}`; info.appendChild(p);
+                }
+                if (member.role) {
+                    const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>Role:</strong> ${escapeHtml(member.role)}`; info.appendChild(p);
+                }
+                if (member.department) {
+                    const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>Dept:</strong> ${escapeHtml(member.department)}`; info.appendChild(p);
+                }
+                if (member.year) {
+                    const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>Year:</strong> ${escapeHtml(member.year)}`; info.appendChild(p);
+                }
+
+                details.appendChild(img);
+                details.appendChild(info);
+
+                card.appendChild(details);
+
+
+                // Controls (Available for all members as requested)
+                const controls = document.createElement('div');
+                controls.className = 'member-controls';
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn btn-small btn-secondary';
+                editBtn.textContent = 'Edit';
+                editBtn.addEventListener('click', () => startEditMember(member.erpId));
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn btn-small btn-danger';
+                delBtn.textContent = 'Delete';
+                delBtn.addEventListener('click', () => confirmDeleteMember(member.erpId));
+
+                controls.appendChild(editBtn);
+                controls.appendChild(delBtn);
+
+                card.appendChild(controls);
+
+                container.appendChild(card);
+            });
+        }
+
+        // Member management helpers
+        function setupMemberForm() {
+            // Ensure we only bind listeners once
+            if (window.memberFormInitialized) return;
+            window.memberFormInitialized = true;
+
+            // Photo Preview Logic
+            const photoInput = document.getElementById('memberPhotoFile');
+            const previewContainer = document.getElementById('memberPhotoPreviewContainer');
+            const previewImg = document.getElementById('memberPhotoPreview');
+            const removeBtn = document.getElementById('removeMemberPhotoBtn');
+
+            if (photoInput) {
+                photoInput.addEventListener('change', function () {
+                    const file = this.files[0];
+                    if (file) {
+                        if (file.size > 2 * 1024 * 1024) { alert('Photo too large (max 2MB)'); this.value = ''; return; }
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            previewImg.src = e.target.result;
+                            previewContainer.style.display = 'block';
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            if (removeBtn) {
+                removeBtn.addEventListener('click', function () {
+                    photoInput.value = '';
+                    previewImg.src = '';
+                    previewContainer.style.display = 'none';
+                    // Mark logic to remove photo if needed (not implemented in Auth.js yet, so we just clear input)
+                });
+            }
+
+            document.getElementById('addMemberBtn').addEventListener('click', () => {
+                clearMemberForm();
+                document.getElementById('memberErp').disabled = false;
+                document.getElementById('cancelEditBtn').style.display = 'none';
+            });
+
+            document.getElementById('saveMemberBtn').addEventListener('click', async () => {
+                const editMode = document.getElementById('editMode').value;
+                const passwordVal = document.getElementById('memberPassword').value.trim();
+
+                const user = {
+                    erpId: document.getElementById('memberErp').value.trim(),
+                    name: document.getElementById('memberName').value.trim(),
+                    type: document.getElementById('memberType').value,
+                    role: document.getElementById('memberRole').value.trim(),
+                    department: document.getElementById('memberDept').value.trim(),
+                    year: document.getElementById('memberYear').value,
+                    email: document.getElementById('memberEmail').value.trim(),
+                    password: passwordVal
+                };
+
+                // Handle Photo - either from file input or existing preview src
+                const fileInput = document.getElementById('memberPhotoFile');
+
+                // Helper to get base64
+                const getBase64 = (file) => new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = error => reject(error);
+                    reader.readAsDataURL(file);
+                });
+
+                if (fileInput.files.length > 0) {
+                    try {
+                        user.photo = await getBase64(fileInput.files[0]);
+                    } catch (e) { console.error('Error reading file', e); }
+                } else if (previewContainer.style.display !== 'none' && previewImg.src.startsWith('data:')) {
+                    // Keep existing photo if it's a data URL (from previous load)
+                    user.photo = previewImg.src;
+                } else if (previewContainer.style.display !== 'none' && previewImg.src) {
+                    // It's a URL (e.g. default or external), keep it
+                    user.photo = previewImg.src;
+                } else {
+                    user.photo = '';
+                }
+
+
+                if (!user.erpId || !user.name) {
+                    alert('ERP ID and Name are required');
+                    return;
+                }
+
+                // If creating admin/master, require a password
+                if (!editMode && (user.type === 'admin' || user.type === 'master') && !user.password) {
+                    alert('Password is required for Admin or Master accounts');
+                    return;
+                }
+
+                document.getElementById('saveMemberBtn').textContent = 'Saving...';
+                document.getElementById('saveMemberBtn').disabled = true;
+
+                try {
+                    let res;
+                    if (editMode) {
+                        // Preserve password if none provided during edit
+                        if (!user.password) {
+                            const existing = await getUserByErp(editMode);
+                            user.password = existing ? existing.password : '';
+                        }
+                        res = await updateUser(editMode, user);
+                        if (!res.success) throw new Error(res.message || 'Update failed');
+                        alert('Member updated successfully');
+                    } else {
+                        res = await addUser(user);
+                        if (!res.success) throw new Error(res.message || 'Add failed');
+                        alert('New member added successfully');
+                    }
+
+                    clearMemberForm();
+                    await loadMembers(); // Reload list
+                } catch (err) {
+                    alert('Error: ' + err.message);
+                } finally {
+                    document.getElementById('saveMemberBtn').textContent = 'Save';
+                    document.getElementById('saveMemberBtn').disabled = false;
+                }
+            });
+
+            document.getElementById('cancelEditBtn').addEventListener('click', () => {
+                clearMemberForm();
+            });
+        }
+
+        function clearMemberForm() {
+            document.getElementById('editMode').value = '';
+            document.getElementById('memberName').value = '';
+            document.getElementById('memberErp').value = '';
+            // Reset dropdowns to defaults
+            document.getElementById('memberType').value = 'student';
+            document.getElementById('memberRole').value = '';
+            document.getElementById('memberDept').value = '';
+            document.getElementById('memberYear').value = '';
+            document.getElementById('memberEmail').value = '';
+
+            document.getElementById('memberPassword').value = '';
+
+            // Clear Photo
+            document.getElementById('memberPhotoFile').value = '';
+            document.getElementById('memberPhotoPreview').src = '';
+            document.getElementById('memberPhotoPreviewContainer').style.display = 'none';
+
+            document.getElementById('memberErp').disabled = false;
+            document.getElementById('cancelEditBtn').style.display = 'none';
+            document.getElementById('saveMemberBtn').textContent = 'Save';
+
+            // Visual cue reset
+            const status = document.getElementById('memberStatus');
+            if (status) status.style.display = 'none';
+        }
+
+        async function startEditMember(erpId) {
+            const user = await getUserByErp(erpId);
+            if (!user) return alert('User not found');
+
+            document.getElementById('editMode').value = erpId;
+            document.getElementById('memberName').value = user.name || '';
+            document.getElementById('memberErp').value = user.erpId || '';
+            document.getElementById('memberType').value = user.type || 'student';
+            document.getElementById('memberRole').value = user.role || '';
+            document.getElementById('memberDept').value = user.department || '';
+            document.getElementById('memberYear').value = user.year || '';
+            document.getElementById('memberEmail').value = user.email || '';
+            document.getElementById('memberPassword').value = ''; // Don't show password
+
+            // Handle Photo
+            const previewContainer = document.getElementById('memberPhotoPreviewContainer');
+            const previewImg = document.getElementById('memberPhotoPreview');
+            if (user.photo) {
+                previewImg.src = user.photo;
+                previewContainer.style.display = 'block';
+            } else {
+                previewContainer.style.display = 'none';
+                previewImg.src = '';
+            }
+
+            document.getElementById('memberErp').disabled = true;
+            document.getElementById('cancelEditBtn').style.display = 'inline-block';
+            document.getElementById('saveMemberBtn').textContent = 'Update';
+
+            // Visual cue for edit mode
+            const status = document.getElementById('memberStatus');
+            if (status) {
+                status.textContent = `Editing: ${user.name}`;
+                status.style.display = 'block';
+                status.style.marginBottom = '10px';
+                status.style.color = 'var(--primary)';
+                status.style.fontWeight = 'bold';
+            }
+            // Focus name field and scroll to form
+            const form = document.getElementById('memberForm');
+            if (form) {
+                form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        async function confirmDeleteMember(erpId) {
+            if (!confirm('Delete this member? This cannot be undone.')) return;
+
+            const result = await window.deleteUser(erpId);
+            if (result && !result.success) {
+                alert('Error deleting member: ' + result.message);
+                return;
+            }
+
+            await loadMembers();
+            alert('Member deleted');
+        }
+
+        async function moveMemberUp(erpId) {
+            const users = await getUsers();
+            const idx = users.findIndex(u => u.erpId === erpId);
+            if (idx > 0) {
+                [users[idx - 1], users[idx]] = [users[idx], users[idx - 1]];
+                await reorderUsers(users);
+                await loadMembers();
+            }
+        }
+
+        async function moveMemberDown(erpId) {
+            const users = await getUsers();
+            const idx = users.findIndex(u => u.erpId === erpId);
+            if (idx !== -1 && idx < users.length - 1) {
+                [users[idx + 1], users[idx]] = [users[idx], users[idx + 1]];
+                await reorderUsers(users);
+                await loadMembers();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Close modal on ESC
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+            }
+        });
+
+        // Load overview on page load
+        (async () => {
+            await loadOverview();
+        })();
+
+        // Make functions available globally used in HTML onclick attributes
+        window.showTab = showTab;
+        window.viewProjectDetails = viewProjectDetails;
+        window.closeProjectModal = closeProjectModal;
+        window.approveProject = approveProject;
+        window.rejectProject = rejectProject;
+        window.revokeApproval = revokeApproval;
+        window.startEditMember = startEditMember;
+        window.confirmDeleteMember = confirmDeleteMember;
+        window.moveMemberUp = moveMemberUp;
+        window.moveMemberDown = moveMemberDown;
+
+    </script>
+
+</body>
+
+</html>

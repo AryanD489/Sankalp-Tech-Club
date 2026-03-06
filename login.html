@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sankalp Software Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="college-info">
+                    <img src="ACS logo png.png" alt="College Logo" class="college-logo-image">
+                </div>
+                <div class="club-logo">
+                    <img src="removed_bg.png" alt="Club Logo" class="club-logo-image">
+                    <!-- <h2>Sankalp Software Club</h2> -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav-links"
+                aria-label="Toggle navigation">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <!-- <li><a href="projects.html">Browse Projects</a></li> -->
+                <!-- <li><a href="members.html">Members</a></li> -->
+                <li><a href="login.html" class="active">Login</a></li>
+                <!-- <li><a href="about.html">About Us</a></li> -->
+            </ul>
+
+            <div class="navbar-actions">
+                <button id="themeToggle" class="btn btn-secondary btn-small theme-toggle" aria-pressed="false"
+                    aria-label="Toggle theme" title="Toggle theme" data-tooltip="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <h2>Login to Your Account</h2>
+                <p class="login-subtitle">Enter your ERP credentials to continue</p>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="erpId">ERP ID</label>
+                        <input type="text" id="erpId" name="erpId" required placeholder="Enter your ERP ID"
+                            class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password"
+                            class="form-input">
+                    </div>
+
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                    <button type="submit" class="btn btn-primary btn-large">Login</button>
+                </form>
+
+                <!-- <div class="demo-credentials">
+                    <h3>Demo Credentials</h3>
+                    <div class="demo-grid">
+                        <div class="demo-card">
+                            <h4>Student Login</h4>
+                            <p><strong>ERP:</strong> STU001</p>
+                            <p><strong>Password:</strong> student123</p>
+                        </div>
+                        <div class="demo-card">
+                            <h4>Admin Login</h4>
+                            <p><strong>ERP:</strong> ADM001</p>
+                            <p><strong>Password:</strong> admin123</p>
+                        </div> -->
+                <!-- <div class="demo-card">
+                            <h4>Master Login (temporary)</h4>
+                            <p><strong>ERP:</strong> MAS001</p>
+                            <p><strong>Password:</strong> Mas$Temp2026!</p>
+                        </div> -->
+            </div>
+        </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about fgrid">
+                    <h3>Sankalp Software Club</h3>
+                    <p>Building Tomorrow's Developers Today</p>
+                </div>
+                <div class="quick-links fgrid">
+                    <Ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Browse Projects</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </Ul>
+                </div>
+                <div class="social-media-links fgrid">
+                    <ul>
+                        <li><a href="#" class="social-link" aria-label="Facebook">Facebook</a></li>
+                        <li><a href="#" class="social-link" aria-label="Twitter">Twitter</a></li>
+                        <li><a href="#" class="social-link" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="dpu-stamp">&copy; 2025 Sankalp Software Club - Dr. D. Y. Patil College, Pimpri</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="storage.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module">
+        // Import authentication functions from auth.js
+        // Using named imports ensures we use the module-scoped functions correctly
+        import { loginUser, getCurrentSession } from './auth.js';
+
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const erpId = document.getElementById('erpId').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Call the imported loginUser function
+            const result = await loginUser(erpId, password);
+
+            if (result.success) {
+                // Retrieve the session to determine the user's role and redirect accordingly
+                const session = getCurrentSession();
+                if (session.type === 'admin' || session.type === 'master') {
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    window.location.href = 'student-dashboard.html';
+                }
+            } else {
+                // Display error message if login fails
+                const errorMsg = document.getElementById('errorMessage');
+                errorMsg.textContent = result.message;
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankalp Software Club - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=groups" />
+    <link rel="Stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="bg">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="college-info">
+                        <img src="ACS logo png.png" alt="College Logo" class="college-logo-image">
+                        <!-- <p class="location">Pimpri, Pune</p> -->
+                    </div>
+                    <div class="club-logo">
+                        <img src="removed_bg.png" alt="Club Logo" class="club-logo-image">
+                        <!-- <h2>Sankalp Software Club</h2> -->
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="container">
+
+                <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav-links"
+                    aria-label="Toggle navigation">
+                    <span class="hamburger" aria-hidden="true"></span>
+                </button>
+
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="projects.html">Browse Projects</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <!-- <li><a href="login.html">Login</a></li> -->
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+
+                <div class="navbar-actions">
+                    <button id="themeToggle" class="btn btn-secondary btn-small theme-toggle" aria-pressed="false"
+                        aria-label="Toggle theme" title="Toggle theme" data-tooltip="Toggle theme">
+                        <span class="theme-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="5" />
+                                <path
+                                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="login">
+                    <button style="background: none;border: none;"><a href="login.html"
+                            class="btn btn-secondary log">Login<span
+                                class="material-symbols-outlined avatar">login</span></a></button>
+                </div>
+            </div>
+        </nav>
+
+
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to <span class="title">Sankalp Tech Club</span></h1>
+                    <p class="hero-subtitle">Showcasing Innovation and Creativity</p>
+                    <p class="hero-description">
+                        A platform for students to showcase their software projects,
+                        share knowledge, and inspire the next generation of developers.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="projects.html" class="btn btn-primary">Browse Projects<span
+                                class="material-symbols-outlined avatar">arrow_right_alt</span></a>
+                        <a href="login.html" class="btn btn-secondary">Login to Submit</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 class="stat-number" id="totalProjects">0</h3>
+                        <p class="stat-label"><span class="line"><b>Total Projects Submitted</b></span></p>
+                    </div>
+                    <!-- <div class="stat-card">
+                        <h3 class="stat-number" id="activeMembers">50+</h3>
+                        <p class="stat-label"><span class="line"><b>Active Members</b></span></p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-number">10+</h3>
+                        <p class="stat-label"><span class="line"><b>Tech Stacks</b></span></p>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Why Join Sankalp?</h2>
+                <p class="section-description"><b>Unlock your potential and discover the benefits of being part of our
+                        vibrant tech community at Dr. DY Patil ACS College.</b></p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <!-- <div class="feature-icon">💻</div> -->
+                        <span class="material-symbols-outlined icon">laptop_chromebook</span>
+                        <h3>Showcase Your Work</h3>
+                        <p><span class="line"><b>Display your projects to the entire college community and
+                                    beyond.</b></span></p>
+                    </div>
+                    <div class="feature-card">
+                        <!-- <div class="feature-icon">🚀</div> -->
+                        <span class="material-symbols-outlined icon">groups</span>
+                        <h3>Learn & Grow</h3>
+                        <p><span class="line"><b>Explore projects from fellow students and learn new
+                                    technologies.</b></span></p>
+                    </div>
+                    <div class="feature-card">
+                        <!-- <div class="feature-icon">🤝</div> -->
+                        <span class="material-symbols-outlined icon">handshake</span>
+                        <h3>Collaborate</h3>
+                        <p><span class="line"><b>Connect with like-minded developers and build amazing things
+                                    together.</b></span></p>
+                    </div>
+                    <div class="feature-card">
+                        <!-- <div class="feature-icon">📚</div> -->
+                        <span class="material-symbols-outlined icon">school</span>
+                        <h3>Build Portfolio</h3>
+                        <p><span class="line"><b>Create a strong portfolio that showcases your technical
+                                    skills.</b></span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-about fgrid">
+                        <h3>Sankalp Software Club</h3>
+                        <p>Building Tomorrow's Developers Today</p>
+                    </div>
+                    <div class="quick-links fgrid">
+                        <Ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="projects.html">Browse Projects</a></li>
+                            <li><a href="members.html">Members</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="login.html">Login</a></li>
+                        </Ul>
+                    </div>
+                    <div class="social-media-links fgrid">
+                        <ul>
+                            <li><a href="#" class="social-link" aria-label="Facebook">Facebook</a></li>
+                            <li><a href="#" class="social-link" aria-label="Twitter">Twitter</a></li>
+                            <li><a href="#" class="social-link" aria-label="Instagram">Instagram</a></li>
+                            <li><a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="dpu-stamp">&copy; 2025 Sankalp Software Club - Dr. D. Y. Patil College, Pimpri</p>
+            </div>
+
+        </footer>
+        <!-- JavaScript -->
+        <script type="module" src="firebase.js"></script>
+        <script type="module" src="storage.js"></script>
+        <script type="module" src="main.js"></script>
+</body>
+
+</html>

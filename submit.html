@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Project - Sankalp Software Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="college-info">
+                    <img src="ACS logo png.png" alt="College Logo" class="college-logo-image">
+                    <!-- <h1>Dr. D. Y. Patil Arts, Commerce & Science College</h1>
+                    <p class="location">Pimpri, Pune</p> -->
+                </div>
+                <div class="club-logo">
+                    <img src="removed_bg.png" alt="Sankalp Software Club" class="header-logo">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav-links"
+                aria-label="Toggle navigation">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Browse Projects</a></li>
+                <li><a href="submit.html" class="active">Submit Project</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <button id="themeToggle" class="btn btn-secondary btn-small theme-toggle" aria-pressed="false"
+                    aria-label="Toggle theme" title="Toggle theme" data-tooltip="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Title -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Submit Your Project</h1>
+            <p>Share your innovative work with the college community</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <form id="projectForm" class="project-form">
+                    <!-- Project Title -->
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title *</label>
+                        <input type="text" id="projectTitle" name="projectTitle" required
+                            placeholder="Enter your project title" class="form-input">
+                    </div>
+
+                    <!-- Student Name -->
+                    <div class="form-group">
+                        <label for="studentName">Your Name *</label>
+                        <input type="text" id="studentName" name="studentName" required
+                            placeholder="Enter your full name" class="form-input">
+                    </div>
+
+                    <!-- Department -->
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <select id="department" name="department" required class="form-input">
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                        </select>
+                    </div>
+
+                    <!-- Degree -->
+                    <div class="form-group">
+                        <label for="degree">Degree *</label>
+                        <select id="degree" name="degree" required class="form-input">
+                            <option value="">Select Degree</option>
+                            <option value="BSc">Bachelor of Science (BSc)</option>
+                            <option value="BCom">Bachelor of Commerce (BCom)</option>
+                            <option value="BA">Bachelor of Arts (BA)</option>
+                            <option value="BCA">Bachelor of Computer Applications (BCA)</option>
+                        </select>
+                    </div>
+
+                    <!-- Academic Year -->
+                    <div class="form-group">
+                        <label for="academicYear">Academic Year *</label>
+                        <select id="academicYear" name="academicYear" required class="form-input">
+                            <option value="">Select Year</option>
+                            <option value="FY">First Year (FY)</option>
+                            <option value="SY">Second Year (SY)</option>
+                            <option value="TY">Third Year (TY)</option>
+                        </select>
+                    </div>
+
+                    <!-- Project Description -->
+                    <div class="form-group">
+                        <label for="projectDescription">Project Description *</label>
+                        <textarea id="projectDescription" name="projectDescription" required rows="6"
+                            placeholder="Describe your project, its features, and objectives..."
+                            class="form-input"></textarea>
+                    </div>
+
+                    <!-- GitHub Link -->
+                    <div class="form-group">
+                        <label for="githubLink">GitHub Repository Link (Optional)</label>
+                        <input type="url" id="githubLink" name="githubLink"
+                            placeholder="https://github.com/username/repository" class="form-input">
+                        <small class="form-hint">Share your code repository if available</small>
+                    </div>
+
+                    <!-- Tech Stack - Checkboxes -->
+                    <div class="form-group">
+                        <label>Tech Stack Used *</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="HTML/CSS">
+                                <span>HTML/CSS</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="JavaScript">
+                                <span>JavaScript</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="React">
+                                <span>React</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="Node.js">
+                                <span>Node.js</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="Python">
+                                <span>Python</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="Java">
+                                <span>Java</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="C++">
+                                <span>C++</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="PHP">
+                                <span>PHP</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="MySQL">
+                                <span>MySQL</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="techStack" value="MongoDB">
+                                <span>MongoDB</span>
+                            </label>
+                        </div>
+                        <small class="form-hint">Select all technologies used in your project</small>
+                    </div>
+
+                    <!-- Other Tech Stack -->
+                    <div class="form-group">
+                        <label for="otherTech">Other Technologies (Optional)</label>
+                        <input type="text" id="otherTech" name="otherTech"
+                            placeholder="e.g., Firebase, TensorFlow, etc." class="form-input">
+                    </div>
+
+                    <!-- Project Photo -->
+                    <div class="form-group">
+                        <label for="projectPhoto">Project Photo (Optional)</label>
+                        <input type="file" id="projectPhoto" name="projectPhoto" accept="image/*" class="form-input">
+                        <small class="form-hint">Upload a photo or screenshot of your project (max 5MB)</small>
+
+                        <!-- Image preview + fit option -->
+                        <div id="photoPreviewContainer" style="margin-top:0.6rem;display:none;">
+                            <img id="photoPreview" src="" alt="Preview"
+                                style="max-width:160px;max-height:120px;border-radius:6px;display:block;border:1px solid #ddd;">
+                            <div style="margin-top:0.4rem;display:flex;gap:0.5rem;align-items:center;">
+                                <label style="font-size:0.9rem;">Image fit:</label>
+                                <select id="photoFit" class="form-input" style="width:140px;">
+                                    <option value="cover">Cover (Crop)</option>
+                                    <option value="contain">Contain (No crop)</option>
+                                </select>
+                                <button type="button" id="removePhotoBtn"
+                                    class="btn btn-secondary btn-small">Remove</button>
+                            </div>
+                            <div id="photoError" style="color:#b91c1c;margin-top:0.4rem;display:none;font-size:0.9rem;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="button" id="saveDraftBtn" class="btn btn-secondary btn-large">Save as
+                            Draft</button>
+                        <button type="submit" class="btn btn-primary btn-large">
+                            Submit Project
+                        </button>
+                        <button type="reset" class="btn btn-secondary btn-large">
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <h3>✓ Project Submitted Successfully!</h3>
+                    <p>Your project has been added to the showcase.</p>
+                    <a href="projects.html" class="btn btn-primary">View All Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sankalp Software Club - Dr. D. Y. Patil College, Pimpri</p>
+            <p>Building Tomorrow's Developers Today</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="storage.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module">
+        // Preview handling for submit form
+        (function () {
+            const photoInput = document.getElementById('projectPhoto');
+            const previewContainer = document.getElementById('photoPreviewContainer');
+            const previewImg = document.getElementById('photoPreview');
+            const removeBtn = document.getElementById('removePhotoBtn');
+            const photoFitSelect = document.getElementById('photoFit');
+            const photoError = document.getElementById('photoError');
+
+            function resetPreview() {
+                previewImg.src = '';
+                previewContainer.style.display = 'none';
+                photoError.style.display = 'none';
+                if (photoInput) photoInput.value = '';
+                photoFitSelect.value = 'cover';
+            }
+
+            if (photoInput) {
+                photoInput.addEventListener('change', function () {
+                    const file = photoInput.files[0];
+                    if (!file) { resetPreview(); return; }
+
+                    // basic validation
+                    if (!file.type.startsWith('image/')) {
+                        photoError.textContent = 'Please select a valid image file.';
+                        photoError.style.display = 'block';
+                        previewContainer.style.display = 'none';
+                        return;
+                    }
+                    if (file.size > 5 * 1024 * 1024) {
+                        photoError.textContent = 'Image is too large (max 5MB).';
+                        photoError.style.display = 'block';
+                        previewContainer.style.display = 'none';
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = function (evt) {
+                        previewImg.src = evt.target.result;
+                        previewContainer.style.display = 'block';
+                        photoError.style.display = 'none';
+                        // set fit class
+                        if (photoFitSelect.value === 'contain') previewImg.classList.add('fit-contain'); else previewImg.classList.remove('fit-contain');
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                photoFitSelect.addEventListener('change', function () {
+                    if (previewImg.src) {
+                        if (photoFitSelect.value === 'contain') previewImg.classList.add('fit-contain'); else previewImg.classList.remove('fit-contain');
+                    }
+                });
+
+                removeBtn.addEventListener('click', function () {
+                    resetPreview();
+                });
+            }
+        })();
+
+        // Handle form submission
+        document.getElementById('projectForm').addEventListener('submit', async function (e) {
+            e.preventDefault(); // Prevent page reload
+
+            // Get form values
+            const title = document.getElementById('projectTitle').value.trim();
+            const studentName = document.getElementById('studentName').value.trim();
+            const department = document.getElementById('department').value;
+            const degree = document.getElementById('degree').value;
+            const year = document.getElementById('academicYear').value;
+            const description = document.getElementById('projectDescription').value.trim();
+            const githubLink = document.getElementById('githubLink').value.trim();
+            const otherTech = document.getElementById('otherTech').value.trim();
+
+            // Get selected tech stack checkboxes
+            const techStackCheckboxes = document.querySelectorAll('input[name="techStack"]:checked');
+            const techStack = Array.from(techStackCheckboxes).map(cb => cb.value);
+
+            // Add other technologies if provided
+            if (otherTech) {
+                techStack.push(otherTech);
+            }
+
+            // Validate at least one tech is selected
+            if (techStack.length === 0) {
+                alert('Please select at least one technology from the Tech Stack section.');
+                return;
+            }
+
+            // Create project object
+            const project = {
+                id: Date.now(), // Unique ID using timestamp
+                title: title,
+                studentName: studentName,
+                department: department,
+                degree: degree,
+                year: year,
+                description: description,
+                githubLink: githubLink,
+                techStack: techStack,
+                status: 'pending', // Default status is pending
+                submittedAt: new Date().toISOString(),
+                photoFit: (document.getElementById('photoFit') ? document.getElementById('photoFit').value : 'cover')
+            };
+
+            // Helper to finish save and show success
+            function finishSave(success) {
+                if (success) {
+                    document.getElementById('projectForm').style.display = 'none';
+                    document.getElementById('successMessage').innerHTML = `
+                        <h3>✓ Project Submitted Successfully!</h3>
+                        <p>Your project has been sent for approval. You can track its status in your dashboard.</p>
+                        <a href="student-dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+                    `;
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            // Handle optional photo upload (read as data URL and store in project.photo)
+            const photoFile = document.getElementById('projectPhoto') ? document.getElementById('projectPhoto').files[0] : null;
+            if (photoFile) {
+                // Limit file size to 5MB to avoid localStorage issues
+                if (photoFile.size > 5 * 1024 * 1024) {
+                    alert('Photo is too large. Please use an image under 5MB.');
+                    project.photo = '';
+                    const success = await saveProject(project);
+                    finishSave(success);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = async function (evt) {
+                    project.photo = evt.target.result;
+                    const success = await saveProject(project);
+                    finishSave(success);
+                };
+                reader.onerror = async function () {
+                    alert('Failed to read uploaded photo. Saving project without photo.');
+                    project.photo = '';
+                    const success = await saveProject(project);
+                    finishSave(success);
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                project.photo = '';
+                const success = await saveProject(project);
+                finishSave(success);
+            }
+        });
+
+        // Handle form reset
+        document.getElementById('projectForm').addEventListener('reset', function () {
+            // Uncheck all checkboxes manually (some browsers don't reset them)
+            document.querySelectorAll('input[name="techStack"]').forEach(function (checkbox) {
+                checkbox.checked = false;
+            });
+            // Clear file input if present
+            const photoInput = document.getElementById('projectPhoto');
+            if (photoInput) photoInput.value = '';
+
+            const previewContainer = document.getElementById('photoPreviewContainer');
+            if (previewContainer) previewContainer.style.display = 'none';
+        });
+
+        // Save as Draft handler
+        const saveDraftBtn = document.getElementById('saveDraftBtn');
+        if (saveDraftBtn) {
+            saveDraftBtn.addEventListener('click', async function () {
+                const title = document.getElementById('projectTitle').value.trim();
+                const studentName = document.getElementById('studentName').value.trim();
+                const department = document.getElementById('department').value;
+                const degree = document.getElementById('degree').value;
+                const year = document.getElementById('academicYear').value;
+                const description = document.getElementById('projectDescription').value.trim();
+                const githubLink = document.getElementById('githubLink').value.trim();
+                const otherTech = document.getElementById('otherTech').value.trim();
+
+                const techStackCheckboxes = document.querySelectorAll('input[name="techStack"]:checked');
+                const techStack = Array.from(techStackCheckboxes).map(cb => cb.value);
+                if (otherTech) techStack.push(otherTech);
+                if (techStack.length === 0) { alert('Please select at least one technology'); return; }
+
+                const data = {
+                    title: title,
+                    studentName: studentName,
+                    department: department,
+                    degree: degree,
+                    year: year,
+                    description: description,
+                    githubLink: githubLink,
+                    techStack: techStack,
+                    status: 'draft', // Status is draft
+                    submittedAt: new Date().toISOString(),
+                    photoFit: (document.getElementById('photoFit') ? document.getElementById('photoFit').value : 'cover')
+                };
+
+                const photoFile = document.getElementById('projectPhoto') ? document.getElementById('projectPhoto').files[0] : null;
+                if (photoFile) {
+                    if (photoFile.size > 5 * 1024 * 1024) { alert('Photo is too large (max 5MB)'); return; }
+                    const reader = new FileReader();
+                    reader.onload = async function (evt) {
+                        data.photo = evt.target.result;
+                        await saveProject(data);
+                        document.getElementById('projectForm').style.display = 'none';
+                        document.getElementById('successMessage').style.display = 'block';
+                    };
+                    reader.readAsDataURL(photoFile);
+                } else {
+                    data.photo = '';
+                    await saveProject(data);
+                    document.getElementById('projectForm').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>
