@@ -337,16 +337,16 @@
                         </div>
                         ${Array.isArray(project.partners) && project.partners.length > 0 ? `
                             <div class="partners-mini">
-                                <strong style="font-weight: 100;font-size: 1rem;color: black;">Partners:</strong>
+                                <strong class="partners-mini-title">Partners:</strong>
                                 <!-- CHANGE: Refined partner photo layout with avatars -->
                                 ${project.partners.map(p => `
-                                    <span class="partners-mini-title">
+                                    <span class="partners-pill">
                                         ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--maroon);">` : `
                                             <div style="width:24px;height:24px;border-radius:50%;background:var(--border-gray);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--maroon);">
                                                 <span class="material-symbols-outlined" style="font-size:14px;color:var(--maroon);">person</span>
                                             </div>
                                         `}
-                                        <span style="font-weight:500;">${escapeHtml(p.name)}</span>
+                                        <span class="partners-name">${escapeHtml(p.name)}</span>
                                     </span>
                                 `).join('')}
                             </div>

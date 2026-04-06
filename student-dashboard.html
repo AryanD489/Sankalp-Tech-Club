@@ -635,7 +635,7 @@
                     </div>
 
                     <!-- STUDENT PROFILE SECTION - NEW -->
-                    <div class="project-meta student-profile-meta" style="display: flex; align-items: normal; gap: 10px; margin-bottom: 12px; padding: 6px; background: rgb(245 245 245); border-radius: 8px;">
+                    <div class="project-meta student-profile-meta">
                         <div class="student-avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--border-gray); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--maroon); flex-shrink: 0;">
                             ${project.studentPhoto ? `<img src="${escapeHtml(project.studentPhoto)}" style="width:100%; height:100%; object-fit:cover;">` : `<span class="material-symbols-outlined" style="font-size: 20px; color: var(--maroon);">person</span>`}
                         </div>
@@ -646,16 +646,16 @@
                             </div>
                             ${Array.isArray(project.partners) && project.partners.length > 0 ? `
                                 <div class="partners-mini">
-                                    <strong style="font-weight: 100;font-size: 1rem;color: black;">Partners:</strong>
+                                    <strong class="partners-mini-title">Partners:</strong>
                                     <!-- CHANGE: Refined partner photo layout for better UX -->
                                     ${project.partners.map(p => `
-                                        <span style="display:inline-flex;align-items:center;gap:4px; background: rgb(255 255 255); padding: 4px 6px; border-radius: 20px; border: 1px solid rgb(186 196 210);">
+                                        <span class="partners-pill">
                                             ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--maroon);">` : `
-                                                <div style="width:24px;height:24px;border-radius:50%;background:var(--border-gray);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--maroon);">
+                                                <div  style="width:24px;height:24px;border-radius:50%;background:var(--border-gray);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--maroon);">
                                                     <span class="material-symbols-outlined" style="font-size:14px;color:var(--maroon);">person</span>
                                                 </div>
                                             `}
-                                            <span style="font-weight:500;font-size:1rem;">${escapeHtml(p.name)}</span>
+                                            <span class="partners-name">${escapeHtml(p.name)}</span>
                                         </span>
                                     `).join('')}
                                 </div>
@@ -663,7 +663,7 @@
                         </div>
                     </div>
 
-                    <div class="project-description-short" style="margin-bottom: 12px; font-size: 1rem; color: #444; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                    <div class="project-description-short" >
                         ${shortDesc}
                     </div>
                     
