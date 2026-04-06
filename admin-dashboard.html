@@ -249,8 +249,14 @@
 
         // Load user info
         const session = getCurrentSession();
+        // CHANGE: Show avatar icon + name instead of name + role text
         document.getElementById('userInfo').innerHTML = `
-            <span>${session.name} - ${session.role || 'Admin'}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <div class="user-info-avatar" style="width:30px;height:30px;border-radius:50%;background:var(--border-gray);display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid var(--maroon);flex-shrink:0;">
+                    <span class="material-symbols-outlined" style="font-size:18px;color:var(--maroon);">person</span>
+                </div>
+                <span>${session.name} - ${session.role || 'Admin'}</span>
+            </div>
         `;
 
         // Tab switching
@@ -425,8 +431,14 @@
                             ${Array.isArray(project.partners) && project.partners.length > 0 ? `
                                 <div class="partners-list" style="margin-top: 8px; font-size: 0.85rem;">
                                     <strong>Team Partners:</strong>
+                                    <!-- CHANGE: Show partner photos in admin modal -->
                                     <ul style="margin: 3px 0 0 15px; padding: 0;">
-                                        ${project.partners.map(p => `<li>${escapeHtml(p.name)} ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''}</li>`).join('')}
+                                        ${project.partners.map(p => `
+                                            <li style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                                                ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid var(--maroon);">` : ''}
+                                                ${escapeHtml(p.name)} ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''}
+                                            </li>
+                                        `).join('')}
                                     </ul>
                                 </div>
                             ` : ''}
@@ -450,6 +462,13 @@
                             <a href="${escapeHtml(project.githubLink)}" target="_blank" class="github-link">${escapeHtml(project.githubLink)}</a>
                         </div>
                     ` : ''}
+                    <!-- CHANGE: Show deployed project link in admin modal -->
+                    ${project.deployedLink ? `
+                        <div class="detail-row">
+                            <strong>Live Project:</strong>
+                            <a href="${escapeHtml(project.deployedLink)}" target="_blank" class="github-link">${escapeHtml(project.deployedLink)}</a>
+                        </div>
+                    ` : ''}
                     <div class="detail-row">
                         <strong>Submitted:</strong>
                         <span>${new Date(project.submittedAt).toLocaleString()}</span>
@@ -463,6 +482,10 @@
                     ` : `
                         <button onclick="revokeApproval('${project.id}')" class="btn btn-warning">Revoke Approval</button>
                     `}
+                    <!-- CHANGE: Show Live Demo button if deployed link exists -->
+                    ${project.deployedLink ? `
+                        <a href="${escapeHtml(project.deployedLink)}" target="_blank" class="btn btn-primary">🌐 Live Demo</a>
+                    ` : ''}
                     <button onclick="closeProjectModal()" class="btn btn-secondary">Close</button>
                 </div>
             `;

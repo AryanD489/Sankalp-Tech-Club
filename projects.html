@@ -334,8 +334,15 @@
                             Year: ${escapeHtml(project.year)} | AY: ${escapeHtml(project.academicYear || '2024-2025')}
                         </div>
                         ${Array.isArray(project.partners) && project.partners.length > 0 ? `
-                            <div class="partners-mini" style="font-size: 0.8rem; color: #666; margin-top: 4px;">
-                                <strong>Partners:</strong> ${project.partners.map(p => escapeHtml(p.name)).join(', ')}
+                            <div class="partners-mini" style="font-size: 0.8rem; color: #666; margin-top: 4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                                <strong>Partners:</strong>
+                                <!-- CHANGE: Show partner photos as small avatars -->
+                                ${project.partners.map(p => `
+                                    <span style="display:inline-flex;align-items:center;gap:3px;">
+                                        ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid var(--maroon);">` : ''}
+                                        ${escapeHtml(p.name)}
+                                    </span>
+                                `).join(', ')}
                             </div>
                         ` : ''}
                     </div>
@@ -402,8 +409,14 @@
                                     ${Array.isArray(project.partners) && project.partners.length > 0 ? `
                                         <div class="partners-list" style="margin-top: 5px; font-size: 0.9rem;">
                                             <strong>Team Partners:</strong>
+                                            <!-- CHANGE: Show partner photos in modal -->
                                             <ul style="margin: 5px 0 0 15px; padding: 0;">
-                                                ${project.partners.map(p => `<li>${escapeHtml(p.name)} ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''}</li>`).join('')}
+                                                ${project.partners.map(p => `
+                                                    <li style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                                                        ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid var(--maroon);">` : ''}
+                                                        ${escapeHtml(p.name)} ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''}
+                                                    </li>
+                                                `).join('')}
                                             </ul>
                                         </div>
                                     ` : ''}
@@ -457,6 +470,16 @@
                                     </a>
                                 </div>
                             ` : ''}
+
+                            <!-- CHANGE: Show deployed project link in modal -->
+                            ${project.deployedLink ? `
+                                <div class="detail-row">
+                                    <strong>Live Project:</strong>
+                                    <a href="${escapeHtml(project.deployedLink)}" target="_blank" class="github-link">
+                                        ${escapeHtml(project.deployedLink)}
+                                    </a>
+                                </div>
+                            ` : ''}
                             
                             <div class="detail-row">
                                 <strong>Submitted On:</strong>
@@ -474,6 +497,12 @@
                             ${project.githubLink ?
                     `<a href="${escapeHtml(project.githubLink)}" target="_blank" class="btn btn-github">
                                     View on GitHub
+                                </a>` : ''
+                }
+                            <!-- CHANGE: Show Live Demo button if deployed link exists -->
+                            ${project.deployedLink ?
+                    `<a href="${escapeHtml(project.deployedLink)}" target="_blank" class="btn btn-success">
+                                    🌐 Live Demo
                                 </a>` : ''
                 }
                             <button onclick="closeModal()" class="btn btn-secondary">Close</button>

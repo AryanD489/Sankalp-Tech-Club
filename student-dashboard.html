@@ -115,133 +115,191 @@
 
             <div class="modal-body">
                 <form id="projectForm" class="project-form">
-                    <div class="form-group">
-                        <label for="projectTitle">Project Title *</label>
-                        <input type="text" id="projectTitle" required class="form-input"
-                            placeholder="Enter project title">
-                    </div>
 
-                    <div class="form-group">
-                        <label for="projectDescription">Project Description *</label>
-                        <textarea id="projectDescription" required rows="6" class="form-input"
-                            placeholder="Describe your project..."></textarea>
-                    </div>
+                    <!-- ========== SECTION 1: Project Details ========== -->
+                    <!-- This section collects the core info about the project -->
+                    <fieldset class="form-section-group">
+                        <legend class="form-section-title">📋 Project Details</legend>
 
-                    <div class="form-group">
-                        <label for="githubLink">GitHub Repository Link (Optional)</label>
-                        <input type="url" id="githubLink" class="form-input"
-                            placeholder="https://github.com/username/repository">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="academicYear">Academic Year *</label>
-                        <select id="academicYear" required class="form-input">
-                            <option value="">Select Academic Year</option>
-                            <option value="2024-2025" selected>2024-2025</option>
-                            <option value="2025-2026">2025-2026</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="studentYear">Student Year *</label>
-                        <select id="studentYear" required class="form-input">
-                            <option value="">Select Year</option>
-                            <option value="FY">First Year (FY)</option>
-                            <option value="SY">Second Year (SY)</option>
-                            <option value="TY">Third Year (TY)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="studentProfilePhoto">Student Profile Photo (Optional)</label>
-                        <input type="file" id="studentProfilePhoto" accept="image/*" class="form-input">
-                        <div id="studentProfilePreviewContainer"
-                            style="margin-top: 10px; display: none; position: relative; width: 100px; height: 100px;">
-                            <img id="studentProfilePreview" src="" alt="Profile Preview"
-                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--maroon);">
-                            <button type="button" id="removeStudentProfileBtn"
-                                style="position: absolute; top: 0; right: 0; background: red; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer;">&times;</button>
+                        <div class="form-group">
+                            <label for="projectTitle">Project Title *</label>
+                            <input type="text" id="projectTitle" required class="form-input"
+                                placeholder="Enter project title">
                         </div>
-                    </div>
 
-                    <!-- Project Partners Section -->
-                    <div class="form-group partners-section">
-                        <label>Project Partners (Optional - up to 3)</label>
-                        <div id="partnersContainer">
-                            <div class="partner-row" style="display: flex; gap: 10px; margin-bottom: 10px;">
-                                <input type="text" class="partner-name form-input" placeholder="Partner 1 Name">
-                                <input type="text" class="partner-erp form-input" placeholder="Partner 1 ERP ID">
-                            </div>
+                        <div class="form-group">
+                            <label for="projectDescription">Project Description *</label>
+                            <textarea id="projectDescription" required rows="6" class="form-input"
+                                placeholder="Describe your project..."></textarea>
                         </div>
-                        <button type="button" id="addPartnerBtn" class="btn btn-secondary btn-small"
-                            style="margin-top: 5px;">+ Add Another Partner</button>
-                    </div>
+                    </fieldset>
 
-                    <div class="form-group">
-                        <label>Tech Stack Used *</label>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="HTML/CSS">
-                                <span>HTML/CSS</span>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="JavaScript">
-                                <span>JavaScript</span>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="React">
-                                <span>React</span>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="Node.js">
-                                <span>Node.js</span>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="Python">
-                                <span>Python</span>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="Java">
-                                <span>Java</span>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="MongoDB">
-                                <span>MongoDB</span>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="techStack" value="MySQL">
-                                <span>MySQL</span>
-                            </label>
-                        </div>
-                    </div>
+                    <!-- ========== SECTION 2: Academic Information ========== -->
+                    <!-- Academic year and student year selection -->
+                    <fieldset class="form-section-group">
+                        <legend class="form-section-title">🎓 Academic Information</legend>
 
-                    <div class="form-group">
-                        <label for="otherTech">Other Technologies (Optional)</label>
-                        <input type="text" id="otherTech" class="form-input" placeholder="e.g., Firebase, TensorFlow">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="projectPhoto">Project Photo (Optional)</label>
-                        <input type="file" id="projectPhoto" accept="image/*" class="form-input">
-                        <small class="form-hint">Upload a photo or screenshot of your project</small>
-
-                        <div id="photoPreviewContainer" style="margin-top:0.6rem;display:none;">
-                            <img id="photoPreview" src="" alt="Preview"
-                                style="max-width:160px;max-height:120px;border-radius:6px;display:block;border:1px solid #ddd;"
-                                onerror="this.src='texture1.jpg'">
-                            <div style="margin-top:0.4rem;display:flex;gap:0.5rem;align-items:center;">
-                                <label style="font-size:0.9rem;">Image fit:</label>
-                                <select id="photoFit" class="form-input" style="width:140px;">
-                                    <option value="cover">Cover (Crop)</option>
-                                    <option value="contain">Contain (No crop)</option>
+                        <div class="form-row-inline">
+                            <div class="form-group">
+                                <label for="academicYear">Academic Year *</label>
+                                <select id="academicYear" required class="form-input">
+                                    <option value="">Select Academic Year</option>
+                                    <option value="2024-2025" selected>2024-2025</option>
+                                    <option value="2025-2026">2025-2026</option>
                                 </select>
-                                <button type="button" id="removePhotoBtn"
-                                    class="btn btn-secondary btn-small">Remove</button>
                             </div>
-                            <div id="photoError" style="color:#b91c1c;margin-top:0.4rem;display:none;font-size:0.9rem;">
+
+                            <div class="form-group">
+                                <label for="studentYear">Student Year *</label>
+                                <select id="studentYear" required class="form-input">
+                                    <option value="">Select Year</option>
+                                    <option value="FY">First Year (FY)</option>
+                                    <option value="SY">Second Year (SY)</option>
+                                    <option value="TY">Third Year (TY)</option>
+                                </select>
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
+
+                    <!-- ========== SECTION 3: Project Links ========== -->
+                    <!-- GitHub repo and deployed project URL -->
+                    <fieldset class="form-section-group">
+                        <legend class="form-section-title">🔗 Project Links</legend>
+
+                        <div class="form-group">
+                            <label for="githubLink">GitHub Repository Link (Optional)</label>
+                            <input type="url" id="githubLink" class="form-input"
+                                placeholder="https://github.com/username/repository">
+                            <small class="form-hint">Paste the link to your project's GitHub repository</small>
+                        </div>
+
+                        <!-- CHANGE: Added Deployed Project Link field -->
+                        <div class="form-group">
+                            <label for="deployedLink">Deployed Project Link (Optional)</label>
+                            <input type="url" id="deployedLink" class="form-input"
+                                placeholder="https://your-project.netlify.app">
+                            <small class="form-hint">If your project is live/deployed, paste the URL here</small>
+                        </div>
+                    </fieldset>
+
+                    <!-- ========== SECTION 4: Team & Partners ========== -->
+                    <!-- Student profile photo and project partners -->
+                    <fieldset class="form-section-group">
+                        <legend class="form-section-title">👥 Team & Partners</legend>
+
+                        <div class="form-group">
+                            <label for="studentProfilePhoto">Your Profile Photo (Optional)</label>
+                            <input type="file" id="studentProfilePhoto" accept="image/*" class="form-input">
+                            <div id="studentProfilePreviewContainer"
+                                style="margin-top: 10px; display: none; position: relative; width: 100px; height: 100px;">
+                                <img id="studentProfilePreview" src="" alt="Profile Preview"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--maroon);">
+                                <button type="button" id="removeStudentProfileBtn"
+                                    style="position: absolute; top: 0; right: 0; background: red; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer;">&times;</button>
+                            </div>
+                        </div>
+
+                        <!-- Project Partners Section -->
+                        <div class="form-group partners-section">
+                            <label>Project Partners (Optional - up to 3)</label>
+                            <small class="form-hint" style="margin-bottom: 8px;">Add your teammates' names and ERP IDs
+                                so the project shows on their dashboard too</small>
+                            <div id="partnersContainer">
+                                <!-- CHANGE: Added partner photo input to default row -->
+                                <div class="partner-row"
+                                    style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; align-items: center;">
+                                    <input type="text" class="partner-name form-input" placeholder="Partner 1 Name"
+                                        style="flex:1;min-width:120px;">
+                                    <input type="text" class="partner-erp form-input" placeholder="Partner 1 ERP ID"
+                                        style="flex:1;min-width:120px;">
+                                    <label class="btn btn-secondary btn-small partner-photo-label"
+                                        style="cursor:pointer;white-space:nowrap;">
+                                        📷 Photo
+                                        <input type="file" accept="image/*" class="partner-photo-input"
+                                            style="display:none;">
+                                    </label>
+                                    <img class="partner-photo-preview" src="" alt=""
+                                        style="display:none;width:35px;height:35px;border-radius:50%;object-fit:cover;border:2px solid var(--maroon);">
+                                </div>
+                            </div>
+                            <button type="button" id="addPartnerBtn" class="btn btn-secondary btn-small"
+                                style="margin-top: 5px;">+ Add Another Partner</button>
+                        </div>
+                    </fieldset>
+
+                    <!-- ========== SECTION 5: Technology & Media ========== -->
+                    <!-- Tech stack selection and project photo upload -->
+                    <fieldset class="form-section-group">
+                        <legend class="form-section-title">💻 Technology & Media</legend>
+
+                        <div class="form-group">
+                            <label>Tech Stack Used *</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="HTML/CSS">
+                                    <span>HTML/CSS</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="JavaScript">
+                                    <span>JavaScript</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="React">
+                                    <span>React</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="Node.js">
+                                    <span>Node.js</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="Python">
+                                    <span>Python</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="Java">
+                                    <span>Java</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="MongoDB">
+                                    <span>MongoDB</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="techStack" value="MySQL">
+                                    <span>MySQL</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otherTech">Other Technologies (Optional)</label>
+                            <input type="text" id="otherTech" class="form-input"
+                                placeholder="e.g., Firebase, TensorFlow">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectPhoto">Project Screenshot / Photo (Optional)</label>
+                            <input type="file" id="projectPhoto" accept="image/*" class="form-input">
+                            <small class="form-hint">Upload a photo or screenshot of your project</small>
+
+                            <div id="photoPreviewContainer" style="margin-top:0.6rem;display:none;">
+                                <img id="photoPreview" src="" alt="Preview"
+                                    style="max-width:160px;max-height:120px;border-radius:6px;display:block;border:1px solid #ddd;"
+                                    onerror="this.src='texture1.jpg'">
+                                <div style="margin-top:0.4rem;display:flex;gap:0.5rem;align-items:center;">
+                                    <label style="font-size:0.9rem;">Image fit:</label>
+                                    <select id="photoFit" class="form-input" style="width:140px;">
+                                        <option value="cover">Cover (Crop)</option>
+                                        <option value="contain">Contain (No crop)</option>
+                                    </select>
+                                    <button type="button" id="removePhotoBtn"
+                                        class="btn btn-secondary btn-small">Remove</button>
+                                </div>
+                                <div id="photoError"
+                                    style="color:#b91c1c;margin-top:0.4rem;display:none;font-size:0.9rem;">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
 
                     <div class="form-actions">
                         <button type="submit" class="btn btn-primary btn-large">Submit Project</button>
@@ -430,7 +488,15 @@
 
             const userInfoEl = document.getElementById('userInfo');
             if (userInfoEl) {
-                userInfoEl.innerHTML = `<span>${userName} ${session.erpId ? `(${session.erpId})` : ''}</span>`;
+                // CHANGE: Show avatar icon + name instead of name + (erpId)
+                userInfoEl.innerHTML = `
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="user-info-avatar" style="width:30px;height:30px;border-radius:50%;background:var(--border-gray);display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid var(--maroon);flex-shrink:0;">
+                            <span class="material-symbols-outlined" style="font-size:18px;color:var(--maroon);">person</span>
+                        </div>
+                        <span>${userName}</span>
+                    </div>
+                `;
             }
         }
 
@@ -454,7 +520,15 @@
             // Log all project erpIds for debugging
             console.log('All project ERPs:', allProjects.map(p => ({ title: p.title, erpId: p.erpId })));
 
-            const myProjects = allProjects.filter(p => p.erpId === session.erpId);
+            //const myProjects = allProjects.filter(p => p.erpId === session.erpId);
+
+            const myProjects = allProjects.filter(p => {
+                if (p.erpId === session.erpId) return true;
+                if (p.partners && Array.isArray(p.partners)) {
+                    return p.partners.some(partner => partner.erpId === session.erpId);
+                }
+                return false;
+            });
             console.log('✅ My projects (filtered):', myProjects.length, myProjects.map(p => p.title));
 
             // Update stats
@@ -700,19 +774,39 @@
             const title = document.getElementById('projectTitle').value.trim();
             const description = document.getElementById('projectDescription').value.trim();
             const githubLink = document.getElementById('githubLink').value.trim();
+            const deployedLink = document.getElementById('deployedLink').value.trim(); // CHANGE: Capture deployed link
             const academicYear = document.getElementById('academicYear').value;
             const otherTech = document.getElementById('otherTech').value.trim();
 
-            // Collect partners
+            // CHANGE: Collect partners + their photos as Base64
             const partners = [];
             const partnerRows = document.querySelectorAll('.partner-row');
+            const partnerPhotoPromises = [];
             partnerRows.forEach(row => {
                 const name = row.querySelector('.partner-name').value.trim();
                 const erp = row.querySelector('.partner-erp').value.trim();
                 if (name || erp) {
-                    partners.push({ name, erpId: erp });
+                    const photoInput = row.querySelector('.partner-photo-input');
+                    const previewImg = row.querySelector('.partner-photo-preview');
+                    const partnerObj = { name, erpId: erp, photo: '' };
+                    if (photoInput && photoInput.files && photoInput.files[0]) {
+                        // Read file as base64
+                        const p = new Promise((resolve) => {
+                            const reader = new FileReader();
+                            reader.onload = (ev) => { partnerObj.photo = ev.target.result; resolve(); };
+                            reader.onerror = () => resolve();
+                            reader.readAsDataURL(photoInput.files[0]);
+                        });
+                        partnerPhotoPromises.push(p);
+                    } else if (previewImg && previewImg.src && previewImg.style.display !== 'none') {
+                        // Keep existing photo from edit preview
+                        partnerObj.photo = previewImg.src;
+                    }
+                    partners.push(partnerObj);
                 }
             });
+            // Wait for all partner photos to be read
+            await Promise.all(partnerPhotoPromises);
 
 
             const techStackCheckboxes = document.querySelectorAll('input[name="techStack"]:checked');
@@ -738,6 +832,7 @@
                 academicYear: academicYear,
                 description: description,
                 githubLink: githubLink,
+                deployedLink: deployedLink, // CHANGE: Save deployed project link
                 techStack: techStack,
                 partners: partners, // FIX: Save partners
                 photoFit: (document.getElementById('photoFit') ? document.getElementById('photoFit').value : 'cover')
@@ -824,6 +919,7 @@
                 const title = document.getElementById('projectTitle').value.trim();
                 const description = document.getElementById('projectDescription').value.trim();
                 const githubLink = document.getElementById('githubLink').value.trim();
+                const deployedLink = document.getElementById('deployedLink').value.trim(); // CHANGE: Capture deployed link
                 const otherTech = document.getElementById('otherTech').value.trim();
 
                 const techStackCheckboxes = document.querySelectorAll('input[name="techStack"]:checked');
@@ -831,16 +927,32 @@
                 if (otherTech) techStack.push(otherTech);
                 if (techStack.length === 0) { alert('Please select at least one technology.'); return; }
 
-                // Collect partners
+                // CHANGE: Collect partners + their photos as Base64 (draft handler)
                 const partners = [];
                 const partnerRows = document.querySelectorAll('.partner-row');
+                const partnerPhotoPromises = [];
                 partnerRows.forEach(row => {
                     const name = row.querySelector('.partner-name').value.trim();
                     const erp = row.querySelector('.partner-erp').value.trim();
                     if (name || erp) {
-                        partners.push({ name, erpId: erp });
+                        const photoInput = row.querySelector('.partner-photo-input');
+                        const previewImg = row.querySelector('.partner-photo-preview');
+                        const partnerObj = { name, erpId: erp, photo: '' };
+                        if (photoInput && photoInput.files && photoInput.files[0]) {
+                            const p = new Promise((resolve) => {
+                                const reader = new FileReader();
+                                reader.onload = (ev) => { partnerObj.photo = ev.target.result; resolve(); };
+                                reader.onerror = () => resolve();
+                                reader.readAsDataURL(photoInput.files[0]);
+                            });
+                            partnerPhotoPromises.push(p);
+                        } else if (previewImg && previewImg.src && previewImg.style.display !== 'none') {
+                            partnerObj.photo = previewImg.src;
+                        }
+                        partners.push(partnerObj);
                     }
                 });
+                await Promise.all(partnerPhotoPromises);
 
                 const data = {
                     title: title,
@@ -852,6 +964,7 @@
                     academicYear: document.getElementById('academicYear').value || '2024-2025',
                     description: description,
                     githubLink: githubLink,
+                    deployedLink: deployedLink, // CHANGE: Save deployed project link
                     techStack: techStack,
                     partners: partners, // FIX: Save partners
                     photoFit: (document.getElementById('photoFit') ? document.getElementById('photoFit').value : 'cover')
@@ -958,6 +1071,7 @@
             document.getElementById('projectTitle').value = project.title || '';
             document.getElementById('projectDescription').value = project.description || '';
             document.getElementById('githubLink').value = project.githubLink || '';
+            document.getElementById('deployedLink').value = project.deployedLink || ''; // CHANGE: Pre-fill deployed link
             if (document.getElementById('academicYear')) {
                 document.getElementById('academicYear').value = project.academicYear || '2024-2025';
             }
@@ -988,17 +1102,36 @@
             const partnersContainer = document.getElementById('partnersContainer');
             if (partnersContainer) {
                 partnersContainer.innerHTML = '';
+                // CHANGE: Partner rows now include photo input + preview
                 if (Array.isArray(project.partners) && project.partners.length > 0) {
                     project.partners.forEach((partner, index) => {
                         const row = document.createElement('div');
                         row.className = 'partner-row';
-                        row.style = 'display: flex; gap: 10px; margin-bottom: 10px;';
+                        row.style = 'display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; align-items: center;';
                         row.innerHTML = `
-                            <input type="text" class="partner-name form-input" placeholder="Partner ${index + 1} Name" value="${escapeHtml(partner.name || '')}">
-                            <input type="text" class="partner-erp form-input" placeholder="Partner ${index + 1} ERP ID" value="${escapeHtml(partner.erpId || '')}">
+                            <input type="text" class="partner-name form-input" placeholder="Partner ${index + 1} Name" value="${escapeHtml(partner.name || '')}" style="flex:1;min-width:120px;">
+                            <input type="text" class="partner-erp form-input" placeholder="Partner ${index + 1} ERP ID" value="${escapeHtml(partner.erpId || '')}" style="flex:1;min-width:120px;">
+                            <label class="btn btn-secondary btn-small partner-photo-label" style="cursor:pointer;white-space:nowrap;">
+                                📷 Photo
+                                <input type="file" accept="image/*" class="partner-photo-input" style="display:none;">
+                            </label>
+                            <img class="partner-photo-preview" src="${escapeHtml(partner.photo || '')}" alt="" style="${partner.photo ? 'display:inline-block;' : 'display:none;'}width:35px;height:35px;border-radius:50%;object-fit:cover;border:2px solid var(--maroon);">
                             ${index > 0 ? `<button type="button" class="btn btn-danger btn-small remove-partner-btn">&times;</button>` : ''}
                         `;
                         partnersContainer.appendChild(row);
+                        // Wire up photo preview
+                        const photoInput = row.querySelector('.partner-photo-input');
+                        const photoPreview = row.querySelector('.partner-photo-preview');
+                        if (photoInput) {
+                            photoInput.addEventListener('change', function () {
+                                const file = this.files[0];
+                                if (file) {
+                                    const reader = new FileReader();
+                                    reader.onload = (e) => { photoPreview.src = e.target.result; photoPreview.style.display = 'inline-block'; };
+                                    reader.readAsDataURL(file);
+                                }
+                            });
+                        }
                         if (index > 0) {
                             row.querySelector('.remove-partner-btn').addEventListener('click', function () {
                                 row.remove();
@@ -1008,9 +1141,14 @@
                 } else {
                     // Default empty row if no partners
                     partnersContainer.innerHTML = `
-                        <div class="partner-row" style="display: flex; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" class="partner-name form-input" placeholder="Partner 1 Name">
-                            <input type="text" class="partner-erp form-input" placeholder="Partner 1 ERP ID">
+                        <div class="partner-row" style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; align-items: center;">
+                            <input type="text" class="partner-name form-input" placeholder="Partner 1 Name" style="flex:1;min-width:120px;">
+                            <input type="text" class="partner-erp form-input" placeholder="Partner 1 ERP ID" style="flex:1;min-width:120px;">
+                            <label class="btn btn-secondary btn-small partner-photo-label" style="cursor:pointer;white-space:nowrap;">
+                                📷 Photo
+                                <input type="file" accept="image/*" class="partner-photo-input" style="display:none;">
+                            </label>
+                            <img class="partner-photo-preview" src="" alt="" style="display:none;width:35px;height:35px;border-radius:50%;object-fit:cover;border:2px solid var(--maroon);">
                         </div>
                     `;
                 }
@@ -1096,6 +1234,64 @@
                 }
             });
         }
+
+        // CHANGE: Add Partner button handler with photo input support
+        const addPartnerBtnEl = document.getElementById('addPartnerBtn');
+        if (addPartnerBtnEl) {
+            addPartnerBtnEl.addEventListener('click', function () {
+                const container = document.getElementById('partnersContainer');
+                const count = container.querySelectorAll('.partner-row').length;
+                if (count >= 3) { alert('Maximum 3 partners allowed.'); return; }
+                const idx = count + 1;
+                const row = document.createElement('div');
+                row.className = 'partner-row';
+                row.style = 'display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; align-items: center;';
+                row.innerHTML = `
+                    <input type="text" class="partner-name form-input" placeholder="Partner ${idx} Name" style="flex:1;min-width:120px;">
+                    <input type="text" class="partner-erp form-input" placeholder="Partner ${idx} ERP ID" style="flex:1;min-width:120px;">
+                    <label class="btn btn-secondary btn-small partner-photo-label" style="cursor:pointer;white-space:nowrap;">
+                        📷 Photo
+                        <input type="file" accept="image/*" class="partner-photo-input" style="display:none;">
+                    </label>
+                    <img class="partner-photo-preview" src="" alt="" style="display:none;width:35px;height:35px;border-radius:50%;object-fit:cover;border:2px solid var(--maroon);">
+                    <button type="button" class="btn btn-danger btn-small remove-partner-btn">&times;</button>
+                `;
+                container.appendChild(row);
+                // Wire photo preview
+                const photoInput = row.querySelector('.partner-photo-input');
+                const photoPreview = row.querySelector('.partner-photo-preview');
+                if (photoInput) {
+                    photoInput.addEventListener('change', function () {
+                        const file = this.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => { photoPreview.src = e.target.result; photoPreview.style.display = 'inline-block'; };
+                            reader.readAsDataURL(file);
+                        }
+                    });
+                }
+                row.querySelector('.remove-partner-btn').addEventListener('click', () => row.remove());
+            });
+        }
+
+        // Wire photo preview on the default first partner row
+        (function () {
+            const firstRow = document.querySelector('#partnersContainer .partner-row');
+            if (firstRow) {
+                const photoInput = firstRow.querySelector('.partner-photo-input');
+                const photoPreview = firstRow.querySelector('.partner-photo-preview');
+                if (photoInput) {
+                    photoInput.addEventListener('change', function () {
+                        const file = this.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => { photoPreview.src = e.target.result; photoPreview.style.display = 'inline-block'; };
+                            reader.readAsDataURL(file);
+                        }
+                    });
+                }
+            }
+        })();
 
         // Close modal on ESC
         document.addEventListener('keydown', function (e) {
