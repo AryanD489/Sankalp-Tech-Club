@@ -217,6 +217,8 @@
         </div>
     </footer>
 
+    <!-- ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''} --line421 -->
+
     <!-- JavaScript -->
     <script type="module" src="storage.js"></script>
     <script type="module" src="main.js"></script>
@@ -334,15 +336,19 @@
                             Year: ${escapeHtml(project.year)} | AY: ${escapeHtml(project.academicYear || '2024-2025')}
                         </div>
                         ${Array.isArray(project.partners) && project.partners.length > 0 ? `
-                            <div class="partners-mini" style="font-size: 0.8rem; color: #666; margin-top: 4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
-                                <strong>Partners:</strong>
-                                <!-- CHANGE: Show partner photos as small avatars -->
+                            <div class="partners-mini">
+                                <strong style="font-weight: 100;font-size: 1rem;color: black;">Partners:</strong>
+                                <!-- CHANGE: Refined partner photo layout with avatars -->
                                 ${project.partners.map(p => `
-                                    <span style="display:inline-flex;align-items:center;gap:3px;">
-                                        ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid var(--maroon);">` : ''}
-                                        ${escapeHtml(p.name)}
+                                    <span class="partners-mini-title">
+                                        ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--maroon);">` : `
+                                            <div style="width:24px;height:24px;border-radius:50%;background:var(--border-gray);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--maroon);">
+                                                <span class="material-symbols-outlined" style="font-size:14px;color:var(--maroon);">person</span>
+                                            </div>
+                                        `}
+                                        <span style="font-weight:500;">${escapeHtml(p.name)}</span>
                                     </span>
-                                `).join(', ')}
+                                `).join('')}
                             </div>
                         ` : ''}
                     </div>
@@ -414,7 +420,7 @@
                                                 ${project.partners.map(p => `
                                                     <li style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
                                                         ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid var(--maroon);">` : ''}
-                                                        ${escapeHtml(p.name)} ${p.erpId ? `(${escapeHtml(p.erpId)})` : ''}
+                                                        ${escapeHtml(p.name)} 
                                                     </li>
                                                 `).join('')}
                                             </ul>
@@ -558,9 +564,6 @@
 
             let projects = await window.getAllProjects();
 
-            console.log('Total projects:', projects.length);
-            console.log('Filters:', { searchTerm, department, degree, year, status, sortBy, academicYear });
-
             // Apply search filter
             if (searchTerm) {
                 projects = projects.filter(function (project) {
@@ -590,7 +593,6 @@
                 projects = projects.filter(function (p) {
                     return p.department === department;
                 });
-                console.log('After department filter:', projects.length);
             }
 
             // Apply degree filter
@@ -598,7 +600,6 @@
                 projects = projects.filter(function (p) {
                     return p.degree === degree;
                 });
-                console.log('After degree filter:', projects.length);
             }
 
             // Apply year filter
@@ -634,7 +635,6 @@
                 }
             });
 
-            console.log('Final projects to display:', projects.length);
             displayProjects(projects);
         }
 

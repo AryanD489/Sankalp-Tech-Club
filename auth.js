@@ -26,13 +26,27 @@ export async function initializeUsers() {
         // Using defaultUsers imported from config.js to avoid duplication
         let addedCount = 0;
         for (const user of defaultUsers) {
-            // Check if user already exists by ERP ID to avoid duplicates
             const alreadyExists = existingUsers.some(existing => existing.erpId === user.erpId);
 
             if (!alreadyExists) {
                 try {
+                    // Generate a default email if none exists (required for Firebase Auth)
+                    const email = user.email || `${user.erpId}@sankalp.edu`;
+
+                    // 1. Create Firebase Auth account
+                    let userCredential;
+                    try {
+                        userCredential = await createUserWithEmailAndPassword(auth, email, user.password);
+                    } catch (authError) {
+                        // Account might already exist in Auth but not Firestore
+                        console.warn('Auth account exists or error:', user.erpId, authError.code);
+                    }
+
+                    // 2. Add to Firestore
                     await addDoc(collection(db, 'users'), {
                         ...user,
+                        email: email,
+                        uid: userCredential ? userCredential.user.uid : null,
                         createdAt: new Date().toISOString()
                     });
                     addedCount++;
@@ -43,10 +57,10 @@ export async function initializeUsers() {
         }
 
         if (addedCount > 0) {
-            console.log(`${addedCount} default users initialized in Firestore`);
+            // Success initialization message (optional)
         }
     } catch (error) {
-        console.error('Error initializing users:', error);
+        // Silently handle error or use a structured logger
     }
 }
 
@@ -86,7 +100,34 @@ export async function loginUser(erpId, password) {
             return { success: false, message: 'Invalid password' };
         }
 
-        // Store user details in session (LocalStorage) for persistence across pages
+        // NEW: Officially sign in to Firebase Auth (Required for Security Rules)
+        const email = user.email || `${user.erpId}@sankalp.edu`;
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+        } catch (authError) {
+            console.error('Firebase Auth sign-in failed:', authError.code, authError.message);
+
+            // Newer Firebase (v10+) often returns 'auth/invalid-credential' for both 
+            // wrong password AND user-not-found for privacy reasons.
+            // We'll treat it as a trigger to attempt account creation if the password 
+            // matched our Firestore check above.
+            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+                try {
+                    console.log('Attempting to auto-create missing Auth account for:', email);
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    // Successfully created and signed in
+                } catch (createError) {
+                    console.error('Auth account auto-creation failed:', createError);
+                    // If it still fails with invalid-credential, it might actually be a wrong password 
+                    // in Firebase Auth that doesn't match Firestore (unlikely for default users).
+                    return { success: false, message: 'Database sync error. Please contact admin.' };
+                }
+            } else {
+                return { success: false, message: 'Authentication service error: ' + authError.code };
+            }
+        }
+
+        // Store user details in session (LocalStorage)
         const session = {
             erpId: user.erpId,
             name: user.name,
@@ -142,14 +183,11 @@ export function isAdmin() {
 
 // Logout user
 export async function logoutUser() {
-    console.log('DEBUG (auth-3): logoutUser function called.');
     try {
         await signOut(auth);
         localStorage.removeItem('sankalp_session');
         window.location.href = 'login.html';
     } catch (error) {
-        console.error('Logout error:', error);
-        // Force logout even if Firebase signout fails
         localStorage.removeItem('sankalp_session');
         window.location.href = 'login.html';
     }
@@ -270,11 +308,8 @@ initializeUsers();
 
 // Set up Firebase auth state listener
 onAuthStateChanged(auth, (user) => {
-    if (user) {
-        console.log('User is signed in:', user.email);
-    } else {
-        console.log('User is signed out');
-        // Clear session if Firebase auth is lost
+    if (!user) {
+        // Clear session if Firebase auth is lost unexpectedly
         localStorage.removeItem('sankalp_session');
     }
 });

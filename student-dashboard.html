@@ -25,6 +25,17 @@
         </div>
     </header>
 
+    <style>
+        .partners-mini {
+            font-size: 0.8rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+    </style>
+
     <!-- Dashboard Navigation -->
     <nav class="navbar">
         <div class="container">
@@ -386,12 +397,9 @@
             if (previewContainer) previewContainer.style.display = 'none';
 
             const modal = document.getElementById('submitModal');
-            console.log('Modal element in showSubmitForm:', modal);
             if (modal) {
                 modal.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
-            } else {
-                console.error('Modal element "submitModal" not found!');
             }
         }
 
@@ -408,31 +416,11 @@
             window.editProjectId = null;
         }
 
-        /* ========================================================================
-           GLOBAL EXPOSURE
-           Attach to window immediately so they are always available
-           NOTE: These are needed for onclick handlers in HTML and dynamically created buttons
-        ======================================================================== */
         window.showSubmitForm = showSubmitForm;
-        console.log("DEBUG: showSubmitForm function defined and exposed to window.");
         window.closeSubmitModal = closeSubmitModal;
         window.logoutUser = logoutUser;
 
-        // Expose functions that will be defined later (for dynamic onclick handlers)
-        // These will be assigned after the functions
-
-        /* ========================================================================
-           MODERN NAVIGATION HANDLING
-           Instead of inline onclick, we use IDs and addEventListener.
-        ======================================================================== */
         document.addEventListener('DOMContentLoaded', () => {
-            console.log('DOMContentLoaded fired');
-            console.log('window.showSubmitForm exists?', typeof window.showSubmitForm);
-            console.log('Attempting to attach event listeners...');
-
-            // Event listeners removed as we reverted to onclick handlers for buttons
-
-            // Attach event listener for the "Submit New Project" button
             const submitBtn = document.getElementById('submitBtn');
             console.log('submitBtn element:', submitBtn);
             if (submitBtn) {
@@ -501,6 +489,46 @@
         }
 
         // Load dashboard data
+        // Helper function to compress images before saving to Firestore (limit: 1MB per doc)
+        async function compressImage(file, maxWidth = 600, maxHeight = 600, quality = 0.6) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height = Math.round((height * maxWidth) / width);
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width = Math.round((width * maxHeight) / height);
+                                height = maxHeight;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        // Convert to Base64 with quality adjustment
+                        const result = canvas.toDataURL('image/jpeg', quality);
+                        resolve(result);
+                    };
+                    img.onerror = (err) => reject(err);
+                };
+                reader.onerror = (err) => reject(err);
+            });
+        }
+
         async function loadDashboard() {
             // Check if session exists to avoid TypeError
             if (!session) {
@@ -607,7 +635,7 @@
                     </div>
 
                     <!-- STUDENT PROFILE SECTION - NEW -->
-                    <div class="project-meta student-profile-meta" style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 6px; background: rgba(0,0,0,0.02); border-radius: 8px;">
+                    <div class="project-meta student-profile-meta" style="display: flex; align-items: normal; gap: 10px; margin-bottom: 12px; padding: 6px; background: rgb(245 245 245); border-radius: 8px;">
                         <div class="student-avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--border-gray); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--maroon); flex-shrink: 0;">
                             ${project.studentPhoto ? `<img src="${escapeHtml(project.studentPhoto)}" style="width:100%; height:100%; object-fit:cover;">` : `<span class="material-symbols-outlined" style="font-size: 20px; color: var(--maroon);">person</span>`}
                         </div>
@@ -617,28 +645,34 @@
                                 ${escapeHtml(project.year)} | AY: ${escapeHtml(project.academicYear || (session ? session.academicYear : '2024-2025'))}
                             </div>
                             ${Array.isArray(project.partners) && project.partners.length > 0 ? `
-                                <div class="partners-mini" style="font-size: 0.8rem; color: #666; margin-top: 4px;">
-                                    <strong>Partners:</strong> ${project.partners.map(p => escapeHtml(p.name)).join(', ')}
+                                <div class="partners-mini">
+                                    <strong style="font-weight: 100;font-size: 1rem;color: black;">Partners:</strong>
+                                    <!-- CHANGE: Refined partner photo layout for better UX -->
+                                    ${project.partners.map(p => `
+                                        <span style="display:inline-flex;align-items:center;gap:4px; background: rgb(255 255 255); padding: 4px 6px; border-radius: 20px; border: 1px solid rgb(186 196 210);">
+                                            ${p.photo ? `<img src="${escapeHtml(p.photo)}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--maroon);">` : `
+                                                <div style="width:24px;height:24px;border-radius:50%;background:var(--border-gray);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--maroon);">
+                                                    <span class="material-symbols-outlined" style="font-size:14px;color:var(--maroon);">person</span>
+                                                </div>
+                                            `}
+                                            <span style="font-weight:500;font-size:1rem;">${escapeHtml(p.name)}</span>
+                                        </span>
+                                    `).join('')}
                                 </div>
                             ` : ''}
                         </div>
                     </div>
 
-                    <!-- OLD META - COMMENTED OUT
-                    <div class="project-description-short">
+                    <div class="project-description-short" style="margin-bottom: 12px; font-size: 1rem; color: #444; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
                         ${shortDesc}
                     </div>
-                    <div class="project-tech-short">
-                        <strong>Tech:</strong> ${escapeHtml(techDisplay || 'Not specified')}
-                    </div>
-                    -->
-
+                    
                     <div class="project-tech-short" style="margin-bottom: 10px;">
                         <strong>Tech:</strong> ${escapeHtml(techDisplay || 'Not specified')}
                     </div>
                     
                     <div class="project-footer">
-                        <span class="project-date">${project.submittedAt ? new Date(project.submittedAt).toLocaleDateString() : 'Unknown Date'}</span>
+                        <span class="project-date" style="font-size: 1rem; color: #888;">${project.submittedAt ? new Date(project.submittedAt).toLocaleDateString() : 'Unknown Date'}</span>
                         ${footerButtons}
                     </div>
                 `;
@@ -778,7 +812,7 @@
             const academicYear = document.getElementById('academicYear').value;
             const otherTech = document.getElementById('otherTech').value.trim();
 
-            // CHANGE: Collect partners + their photos as Base64
+            // CHANGE: Collect partners + their photos as Base64 with compression
             const partners = [];
             const partnerRows = document.querySelectorAll('.partner-row');
             const partnerPhotoPromises = [];
@@ -790,13 +824,9 @@
                     const previewImg = row.querySelector('.partner-photo-preview');
                     const partnerObj = { name, erpId: erp, photo: '' };
                     if (photoInput && photoInput.files && photoInput.files[0]) {
-                        // Read file as base64
-                        const p = new Promise((resolve) => {
-                            const reader = new FileReader();
-                            reader.onload = (ev) => { partnerObj.photo = ev.target.result; resolve(); };
-                            reader.onerror = () => resolve();
-                            reader.readAsDataURL(photoInput.files[0]);
-                        });
+                        // Compress partner photo
+                        const p = compressImage(photoInput.files[0], 200, 200, 0.6)
+                            .then(base64 => { partnerObj.photo = base64; });
                         partnerPhotoPromises.push(p);
                     } else if (previewImg && previewImg.src && previewImg.style.display !== 'none') {
                         // Keep existing photo from edit preview
@@ -805,7 +835,7 @@
                     partners.push(partnerObj);
                 }
             });
-            // Wait for all partner photos to be read
+            // Wait for all partner photos to be read/compressed
             await Promise.all(partnerPhotoPromises);
 
 
@@ -839,6 +869,7 @@
             };
 
             const photoFile = document.getElementById('projectPhoto') ? document.getElementById('projectPhoto').files[0] : null;
+            const studentPhotoFile = document.getElementById('studentProfilePhoto') ? document.getElementById('studentProfilePhoto').files[0] : null;
 
             async function finishSave(isUpdate, id) {
                 closeSubmitModal();
@@ -851,53 +882,61 @@
                 const existing = await window.getProjectById(window.editProjectId);
                 if (!existing) { alert('Original project not found'); return; }
 
-                // If photoFile present, read it; otherwise preserve existing.photo
-                if (photoFile) {
-                    if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
-                    const reader = new FileReader();
-                    reader.onload = async function (evt) {
-                        data.photo = evt.target.result;
-                        // If it was a draft, change to pending. If it was already pending/approved, keep it.
-                        data.status = existing.status === 'draft' ? 'pending' : (existing.status || 'pending');
-                        if (await window.updateProject(window.editProjectId, data)) {
-                            await finishSave(true, window.editProjectId);
-                            window.editProjectId = null;
-                        }
-                    };
-                    reader.readAsDataURL(photoFile);
-                } else {
-                    data.photo = existing.photo || '';
+                try {
+                    // Update student profile photo if new one uploaded
+                    if (studentPhotoFile) {
+                        data.studentPhoto = await compressImage(studentPhotoFile, 200, 200, 0.6);
+                    } else {
+                        data.studentPhoto = existing.studentPhoto || '';
+                    }
+
+                    if (photoFile) {
+                        data.photo = await compressImage(photoFile);
+                    } else {
+                        data.photo = existing.photo || '';
+                    }
+
                     // If it was a draft, change to pending. If it was already pending/approved, keep it.
                     data.status = existing.status === 'draft' ? 'pending' : (existing.status || 'pending');
+
                     if (await window.updateProject(window.editProjectId, data)) {
                         await finishSave(true, window.editProjectId);
                         window.editProjectId = null;
                     }
+                } catch (err) {
+                    console.error('Error updating project:', err);
+                    alert('Update failed. Try again with a smaller project photo.');
                 }
                 return;
             }
 
             // New project submission
             const project = {
-                // id: Date.now(), // DO NOT set ID manually, let Firestore generate it
                 ...data,
                 status: 'pending',
                 submittedAt: new Date().toISOString()
             };
 
-            if (photoFile) {
-                if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
-                const reader = new FileReader();
-                reader.onload = async function (evt) {
-                    project.photo = evt.target.result;
-                    await window.saveProject(project);
+            try {
+                // Collect student profile photo for NEW project
+                if (studentPhotoFile) {
+                    project.studentPhoto = await compressImage(studentPhotoFile, 200, 200, 0.6);
+                } else {
+                    project.studentPhoto = '';
+                }
+
+                if (photoFile) {
+                    project.photo = await compressImage(photoFile);
+                } else {
+                    project.photo = '';
+                }
+
+                if (await window.saveProject(project)) {
                     await finishSave(false, project.id);
-                };
-                reader.readAsDataURL(photoFile);
-            } else {
-                project.photo = '';
-                await window.saveProject(project);
-                await finishSave(false, project.id);
+                }
+            } catch (err) {
+                console.error('Error saving project:', err);
+                alert('Something went wrong. The image might be too large or the network is slow.');
             }
         });
 
@@ -927,7 +966,7 @@
                 if (otherTech) techStack.push(otherTech);
                 if (techStack.length === 0) { alert('Please select at least one technology.'); return; }
 
-                // CHANGE: Collect partners + their photos as Base64 (draft handler)
+                // CHANGE: Collect partners + their photos as Base64 (draft handler) with compression
                 const partners = [];
                 const partnerRows = document.querySelectorAll('.partner-row');
                 const partnerPhotoPromises = [];
@@ -939,12 +978,8 @@
                         const previewImg = row.querySelector('.partner-photo-preview');
                         const partnerObj = { name, erpId: erp, photo: '' };
                         if (photoInput && photoInput.files && photoInput.files[0]) {
-                            const p = new Promise((resolve) => {
-                                const reader = new FileReader();
-                                reader.onload = (ev) => { partnerObj.photo = ev.target.result; resolve(); };
-                                reader.onerror = () => resolve();
-                                reader.readAsDataURL(photoInput.files[0]);
-                            });
+                            const p = compressImage(photoInput.files[0], 200, 200, 0.6)
+                                .then(base64 => { partnerObj.photo = base64; });
                             partnerPhotoPromises.push(p);
                         } else if (previewImg && previewImg.src && previewImg.style.display !== 'none') {
                             partnerObj.photo = previewImg.src;
@@ -990,65 +1025,57 @@
                     const existing = await window.getProjectById(window.editProjectId);
                     if (!existing) { alert('Original project not found'); return; }
 
-                    if (studentPhotoFile) {
-                        if (studentPhotoFile.size > 2 * 1024 * 1024) { alert('Profile photo too large (max 2MB)'); return; }
-                        const reader = new FileReader();
-                        // Wrap in promise to await
-                        await new Promise((resolve) => {
-                            reader.onload = function (evt) { data.studentPhoto = evt.target.result; resolve(); };
-                            reader.readAsDataURL(studentPhotoFile);
-                        });
-                    }
+                    try {
+                        if (studentPhotoFile) {
+                            data.studentPhoto = await compressImage(studentPhotoFile, 200, 200, 0.6);
+                        } else {
+                            data.studentPhoto = existing.studentPhoto || '';
+                        }
 
-                    if (photoFile) {
-                        if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
-                        const reader = new FileReader();
-                        reader.onload = async function (evt) {
-                            data.photo = evt.target.result;
-                            data.status = 'draft';
-                            if (await window.updateProject(window.editProjectId, data)) {
-                                finishDraftSave(true);
-                                window.editProjectId = null;
-                            }
-                        };
-                        reader.readAsDataURL(photoFile);
-                    } else {
-                        data.photo = existing.photo || '';
+                        if (photoFile) {
+                            data.photo = await compressImage(photoFile, 800, 800, 0.8);
+                        } else {
+                            data.photo = existing.photo || '';
+                        }
+
                         data.status = 'draft';
                         if (await window.updateProject(window.editProjectId, data)) {
                             finishDraftSave(true);
                             window.editProjectId = null;
                         }
+                    } catch (err) {
+                        console.error('Error updating draft:', err);
+                        alert('Draft update failed. Check your images.');
                     }
                     return;
                 }
 
                 // New draft
                 const project = {
-                    // id: Date.now(), // DO NOT set ID manually, let Firestore generate it
                     ...data,
                     status: 'draft',
                     submittedAt: new Date().toISOString()
                 };
 
-                if (studentPhotoFile) {
-                    if (studentPhotoFile.size > 2 * 1024 * 1024) { alert('Profile photo too large (max 2MB)'); return; }
-                    const reader = new FileReader();
-                    await new Promise((resolve) => {
-                        reader.onload = function (evt) { project.studentPhoto = evt.target.result; resolve(); };
-                        reader.readAsDataURL(studentPhotoFile);
-                    });
-                }
+                try {
+                    if (studentPhotoFile) {
+                        project.studentPhoto = await compressImage(studentPhotoFile, 200, 200, 0.6);
+                    } else {
+                        project.studentPhoto = '';
+                    }
 
-                if (photoFile) {
-                    if (photoFile.size > 5 * 1024 * 1024) { alert('Photo too large (max 5MB)'); return; }
-                    const reader = new FileReader();
-                    reader.onload = async function (evt) { project.photo = evt.target.result; await window.saveProject(project); finishDraftSave(false); };
-                    reader.readAsDataURL(photoFile);
-                } else {
-                    project.photo = '';
-                    await window.saveProject(project);
-                    finishDraftSave(false);
+                    if (photoFile) {
+                        project.photo = await compressImage(photoFile, 800, 800, 0.8);
+                    } else {
+                        project.photo = '';
+                    }
+
+                    if (await window.saveProject(project)) {
+                        finishDraftSave(false);
+                    }
+                } catch (err) {
+                    console.error('Error saving draft:', err);
+                    alert('Draft save failed. This usually happens if the project has too many large images.');
                 }
             });
         }

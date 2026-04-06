@@ -1463,12 +1463,26 @@ body.dark-theme .project-description-short {
 
 .student-profile-meta {
     display: flex;
-    align-items: center;
+    align-items: normal;
     gap: 12px;
     margin-bottom: 12px;
     padding: 8px;
     /* background: rgba(0, 0, 0, 0.03); */
     border-radius: var(--radius-md);
+}
+
+.student-profile-meta .partners-mini-title {
+    display: inline-flex;
+    align-items: normal;
+    gap: 8px;
+    background: rgb(255 255 255);
+    padding: 4px 6px;
+    border-radius: 20px;
+    border: 1px solid rgb(186 196 210);
+}
+
+.project-card .student-profile-meta .partners-mini {
+    font-family: "Instrument Serif";
 }
 
 .student-avatar {

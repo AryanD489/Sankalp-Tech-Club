@@ -19,7 +19,6 @@ export async function saveProject(project) {
             updatedAt: new Date().toISOString()
         });
 
-        console.log('Project saved successfully:', project.title, 'ID:', docRef.id);
         return true;
     } catch (error) {
         console.error('Error saving project:', error);
@@ -74,7 +73,6 @@ export async function updateProject(id, updatedData) {
             updatedAt: new Date().toISOString()
         });
 
-        console.log('Project updated successfully');
         return true;
     } catch (error) {
         console.error('Error updating project:', error);
@@ -90,7 +88,6 @@ export async function updateProject(id, updatedData) {
 export async function deleteProject(id) {
     try {
         await deleteDoc(doc(db, 'projects', id));
-        console.log('Project deleted successfully');
         return true;
     } catch (error) {
         console.error('Error deleting project:', error);
