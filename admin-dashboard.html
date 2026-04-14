@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Sankalp Software Club</title>
+    <title>Admin Dashboard - Sankalp Tech Club</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="sankalp icon2.png">
 </head>
 
 <body>
@@ -207,10 +208,10 @@
                     <div id="coreMembers" class="members-grid"></div>
                 </div>
 
-                <!-- <div class="members-section">
+                <div class="members-section">
                     <h2>Student Members</h2>
                     <div id="studentMembers" class="members-grid"></div>
-                </div> -->
+                </div>
             </div>
         </div>
     </section>
@@ -569,13 +570,12 @@
             const faculty = users.filter(u => u.type === 'faculty' || u.type === 'admin');
             // Core members are distinct
             const core = users.filter(u => u.type === 'core');
-            // FIX: Do not add students to the display as per request
-            const students = []; // users.filter(u => u.type === 'student');
+            const students = users.filter(u => u.type === 'student');
 
             // Show full details for all member lists in admin dashboard
             displayMembers(faculty, 'facultyMembers');
             displayMembers(core, 'coreMembers');
-            // displayMembers(students, 'studentMembers');
+            displayMembers(students, 'studentMembers');
 
             setupMemberForm();
         }
@@ -627,8 +627,14 @@
                 h.innerHTML = escapeHtml(member.name);
                 info.appendChild(h);
 
+                if (member.erpId) {
+                    const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>ERP ID:</strong> ${escapeHtml(member.erpId)}`; info.appendChild(p);
+                }
                 if (member.email) {
                     const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>Email:</strong> ${escapeHtml(member.email)}`; info.appendChild(p);
+                }
+                if (member.password) {
+                    const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>Password:</strong> ${escapeHtml(member.password)}`; info.appendChild(p);
                 }
                 if (member.role) {
                     const p = document.createElement('p'); p.className = 'member-meta'; p.innerHTML = `<strong>Role:</strong> ${escapeHtml(member.role)}`; info.appendChild(p);
@@ -837,7 +843,7 @@
             document.getElementById('memberDept').value = user.department || '';
             document.getElementById('memberYear').value = user.year || '';
             document.getElementById('memberEmail').value = user.email || '';
-            document.getElementById('memberPassword').value = ''; // Don't show password
+            document.getElementById('memberPassword').value = user.password || '';
 
             // Handle Photo
             const previewContainer = document.getElementById('memberPhotoPreviewContainer');
@@ -850,7 +856,7 @@
                 previewImg.src = '';
             }
 
-            document.getElementById('memberErp').disabled = true;
+            document.getElementById('memberErp').disabled = false;
             document.getElementById('cancelEditBtn').style.display = 'inline-block';
             document.getElementById('saveMemberBtn').textContent = 'Update';
 
