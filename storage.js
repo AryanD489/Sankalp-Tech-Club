@@ -149,7 +149,7 @@ export async function clearAllProjects() {
         const projects = await getAllProjects();
         const deletePromises = projects.map(project => deleteDoc(doc(db, 'projects', project.id)));
         await Promise.all(deletePromises);
-        console.log('All projects cleared');
+        // console.log('All projects cleared');
         return true;
     } catch (error) {
         console.error('Error clearing projects:', error);
@@ -253,7 +253,7 @@ export async function initializeSampleProjects() {
             const alreadyExists = existingProjects.some(p => p.title.toLowerCase() === sample.title.toLowerCase());
             if (!alreadyExists) {
                 await saveProject(sample);
-                console.log(`Initialized sample project: ${sample.title}`);
+                // console.log(`Initialized sample project: ${sample.title}`);
             }
         }
     } catch (error) {

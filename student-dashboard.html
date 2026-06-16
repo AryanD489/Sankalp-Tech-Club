@@ -385,7 +385,6 @@
         ======================================================================== */
 
         function showSubmitForm() {
-            console.log('Opening Submit Form Modal...');
             // Reset edit mode
             window.editProjectId = null;
             const form = document.getElementById('projectForm');
@@ -423,7 +422,6 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             const submitBtn = document.getElementById('submitBtn');
-            console.log('submitBtn element:', submitBtn);
             if (submitBtn) {
                 submitBtn.addEventListener('click', function (e) {
                     e.preventDefault(); // Prevent default form submission if any
@@ -433,7 +431,6 @@
 
             // Attach event listener for the "Submit Your First Project" button
             const submitFirstProjectBtn = document.getElementById('submitFirstProjectBtn');
-            console.log('submitFirstProjectBtn element:', submitFirstProjectBtn);
             if (submitFirstProjectBtn) {
                 submitFirstProjectBtn.addEventListener('click', function (e) {
                     e.preventDefault(); // Prevent default form submission if any
@@ -460,7 +457,7 @@
         //         // return; // Commented out to prevent blocking script execution
         //     }
         // }
-        console.log('Page protection disabled for testing');
+        // console.log('Page protection active');
 
         // Load user info
         const session = typeof window.getCurrentSession === 'function' ? window.getCurrentSession() : null;
@@ -541,7 +538,7 @@
                 return;
             }
 
-            console.log('🔍 Loading dashboard for student:', session.name, 'ERP ID:', session.erpId);
+            // console.log('🔍 Loading dashboard...');
 
             const allProjects = await window.getAllProjects();
             console.log('📊 Total projects in database:', allProjects.length);
@@ -558,7 +555,7 @@
                 }
                 return false;
             });
-            console.log('✅ My projects (filtered):', myProjects.length, myProjects.map(p => p.title));
+            // console.log('✅ My projects filtered');
 
             // Update stats
             // document.getElementById('totalSubmitted').textContent = myProjects.length;

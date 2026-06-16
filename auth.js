@@ -39,7 +39,7 @@ export async function initializeUsers() {
                         userCredential = await createUserWithEmailAndPassword(auth, email, user.password);
                     } catch (authError) {
                         // Account might already exist in Auth but not Firestore
-                        console.warn('Auth account exists or error:', user.erpId, authError.code);
+                        console.warn('Auth account exists or error for the provided ID.');
                     }
 
                     // 2. Add to Firestore
@@ -51,7 +51,7 @@ export async function initializeUsers() {
                     });
                     addedCount++;
                 } catch (error) {
-                    console.error('Error adding user to Firestore:', user.erpId, error);
+                    console.error('Error adding user to Firestore:', error);
                 }
             }
         }
@@ -105,22 +105,31 @@ export async function loginUser(erpId, password) {
         try {
             await signInWithEmailAndPassword(auth, email, password);
         } catch (authError) {
-            console.error('Firebase Auth sign-in failed:', authError.code, authError.message);
+            console.error('Firebase Auth sign-in failed.');
 
-            // Newer Firebase (v10+) often returns 'auth/invalid-credential' for both 
-            // wrong password AND user-not-found for privacy reasons.
-            // We'll treat it as a trigger to attempt account creation if the password 
-            // matched our Firestore check above.
-            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+            // Safer handling for newer Firebase credential mapping
+            const isNoUser = authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential';
+            
+            if (isNoUser) {
                 try {
-                    console.log('Attempting to auto-create missing Auth account for:', email);
+                    console.log('Attempting to auto-create missing Auth account...');
                     await createUserWithEmailAndPassword(auth, email, password);
                     // Successfully created and signed in
                 } catch (createError) {
-                    console.error('Auth account auto-creation failed:', createError);
-                    // If it still fails with invalid-credential, it might actually be a wrong password 
-                    // in Firebase Auth that doesn't match Firestore (unlikely for default users).
-                    return { success: false, message: 'Database sync error. Please contact admin.' };
+                    console.error('Auth account auto-creation failed.');
+                    
+                    // Specific handling for common sync failures
+                    let specificMsg = 'Database sync error (' + createError.code + ').';
+                    
+                    if (createError.code === 'auth/email-already-in-use') {
+                        specificMsg = 'Security sync mismatch. Your credentials in the database do not match your existing auth account. Please contact Admin to reset your password.';
+                    } else if (createError.code === 'auth/weak-password') {
+                        specificMsg = 'Security error: Password must be at least 6 characters long for sync.';
+                    } else if (createError.code === 'auth/invalid-email') {
+                        specificMsg = 'Security error: The generated email for this ERP is invalid.';
+                    }
+                    
+                    return { success: false, message: specificMsg + ' Please contact admin.' };
                 }
             } else {
                 return { success: false, message: 'Authentication service error: ' + authError.code };

@@ -539,7 +539,7 @@
                 await updateProject(projectId, { status: 'approved' });
                 closeProjectModal();
                 await loadOverview();
-                alert('Project approved successfully!');
+                // alert('Project approved successfully!');
             }
         }
 
@@ -584,7 +584,7 @@
             const container = document.getElementById(containerId);
             // FIX: Add safety check
             if (!container) {
-                console.warn(`Container with ID '${containerId}' not found.`);
+                // console.warn(`Container not found.`);
                 return;
             }
             container.innerHTML = '';

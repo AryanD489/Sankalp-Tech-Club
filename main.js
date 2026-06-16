@@ -310,16 +310,7 @@ async function exportProjectsAsJSON() {
  * Runs when DOM is fully loaded
  */
 document.addEventListener('DOMContentLoaded', async function () {
-  console.log('Sankalp Software Club - Website Initialized');
-  const projectCount = await getProjectsCount();
-  console.log('Total Projects:', projectCount);
-
-  // Check localStorage availability
-  if (!isLocalStorageAvailable()) {
-    console.warn('LocalStorage is not available. Data will not persist!');
-  }
-
-  // Set active navigation link based on current page
+  // Website Initialized
   setActiveNavLink();
 });
 
@@ -341,12 +332,7 @@ function setActiveNavLink() {
 /**
  * Console welcome message
  */
-console.log('%c Welcome to Sankalp Software Club! ',
-  'background: #1a3a6b; color: #fff; font-size: 16px; padding: 10px;');
-console.log('%c Dr. D. Y. Patil College, Pimpri, Pune ',
-  'background: #8b1538; color: #fff; font-size: 14px; padding: 8px;');
-console.log('Website developed for student project showcase');
-console.log('Technologies: HTML, CSS, JavaScript, LocalStorage');
+// Welcome to Sankalp Software Club!
 
 
 // ...existing code...
@@ -549,10 +535,9 @@ function initThemeToggle() {
           }
         });
       });
-      obs.observe(nav, { childList: true, subtree: true });
-      window._sankalpNavDebugger = obs;
+      // obs.observe(nav, { childList: true, subtree: true });
     } catch (e) {
-      console.warn('[NAV-DEBUG] failed to install', e);
+      // console.warn('Nav debugger failed', e);
     }
   })();
 }
@@ -561,9 +546,7 @@ function initThemeToggle() {
    Runs when DOM is fully loaded
 */
 document.addEventListener('DOMContentLoaded', async function () {
-  console.log('Sankalp Software Club - Website Initialized');
-  const projectCount = await getProjectsCount();
-  console.log('Total Projects:', projectCount);
+  // Sankalp Software Club Initialized
 
   // Ensure nav is initialized and accessible
   initAccessibleNav();
